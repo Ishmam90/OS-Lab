@@ -37,23 +37,23 @@ unsigned int palloc()
     unsigned int start = last_index;
     unsigned int i = start;
 
-    // do {
-    //     if(at_is_norm(i) && !at_is_allocated(i)){
-    //         at_set_allocated(i, 1);
-    //         palloc_free_index = i;
-    //         last_index = i + 1;
+    do {
+        if(at_is_norm(i) && !at_is_allocated(i)){
+            at_set_allocated(i, 1);
+            palloc_free_index = i;
+            last_index = i + 1;
 
-    //         if(last_index >= VM_USERHI_PI)
-    //             last_index = VM_USERLO_PI;
+            if(last_index >= VM_USERHI_PI)
+                last_index = VM_USERLO_PI;
 
-    //         break;
-    //     }
+            break;
+        }
 
-    //     i++;
+        i++;
 
-    //     if(last_index >= VM_USERHI_PI)
-    //         last_index = VM_USERLO_PI;
-    // } while (i != start);
+        if(last_index >= VM_USERHI_PI)
+            last_index = VM_USERLO_PI;
+    } while (i != start);
 
     mem_unlock();
 

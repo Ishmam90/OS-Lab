@@ -3081,16 +3081,17 @@ Disassembly of section .debug_info:
   14:	00 a6 1a 00 00 00    	add    %ah,0x1a(%esi)
   1a:	00 13                	add    %dl,(%ebx)
   1c:	00 00                	add    %al,(%eax)
-  1e:	00 5c 00 00          	add    %bl,0x0(%eax,%eax,1)
+  1e:	00 3a                	add    %bh,(%edx)
+  20:	00 00                	add    %al,(%eax)
   22:	00 01                	add    %al,(%ecx)
   24:	80 3e 07             	cmpb   $0x7,(%esi)
   27:	00 00                	add    %al,(%eax)
   29:	05 00 01 04 14       	add    $0x14040100,%eax
   2e:	00 00                	add    %al,(%eax)
   30:	00 17                	add    %dl,(%edi)
-  32:	3f                   	aas
-  33:	01 00                	add    %eax,(%eax)
-  35:	00 1d 5c 00 00 00    	add    %bl,0x5c
+  32:	1d 01 00 00 1d       	sbb    $0x1d000001,%eax
+  37:	3a 00                	cmp    (%eax),%al
+  39:	00 00                	add    %al,(%eax)
   3b:	00 00                	add    %al,(%eax)
   3d:	00 00                	add    %al,(%eax)
   3f:	26 8b 00             	mov    %es:(%eax),%eax
@@ -3098,41 +3099,41 @@ Disassembly of section .debug_info:
   45:	00 00                	add    %al,(%eax)
   47:	87 00                	xchg   %eax,(%eax)
   49:	00 00                	add    %al,(%eax)
-  4b:	05 01 06 e5 00       	add    $0xe50601,%eax
+  4b:	05 01 06 c3 00       	add    $0xc30601,%eax
   50:	00 00                	add    %al,(%eax)
-  52:	0c b2                	or     $0xb2,%al
+  52:	0c 90                	or     $0x90,%al
   54:	00 00                	add    %al,(%eax)
   56:	00 0d 37 00 00 00    	add    %cl,0x37
-  5c:	05 01 08 e3 00       	add    $0xe30801,%eax
+  5c:	05 01 08 c1 00       	add    $0xc10801,%eax
   61:	00 00                	add    %al,(%eax)
-  63:	05 02 05 80 00       	add    $0x800502,%eax
+  63:	05 02 05 5e 00       	add    $0x5e0502,%eax
   68:	00 00                	add    %al,(%eax)
-  6a:	05 02 07 25 01       	add    $0x1250702,%eax
+  6a:	05 02 07 03 01       	add    $0x1030702,%eax
   6f:	00 00                	add    %al,(%eax)
-  71:	0c 13                	or     $0x13,%al
-  73:	01 00                	add    %eax,(%eax)
+  71:	0c f1                	or     $0xf1,%al
+  73:	00 00                	add    %al,(%eax)
   75:	00 10                	add    %dl,(%eax)
   77:	56                   	push   %esi
   78:	00 00                	add    %al,(%eax)
   7a:	00 18                	add    %bl,(%eax)
   7c:	04 05                	add    $0x5,%al
-  7e:	69 6e 74 00 0c 12 01 	imul   $0x1120c00,0x74(%esi),%ebp
+  7e:	69 6e 74 00 0c f0 00 	imul   $0xf00c00,0x74(%esi),%ebp
   85:	00 00                	add    %al,(%eax)
   87:	11 67 00             	adc    %esp,0x0(%edi)
   8a:	00 00                	add    %al,(%eax)
-  8c:	05 04 07 05 01       	add    $0x1050704,%eax
+  8c:	05 04 07 e3 00       	add    $0xe30704,%eax
   91:	00 00                	add    %al,(%eax)
-  93:	05 08 05 c4 00       	add    $0xc40508,%eax
+  93:	05 08 05 a2 00       	add    $0xa20508,%eax
   98:	00 00                	add    %al,(%eax)
-  9a:	05 08 07 fb 00       	add    $0xfb0708,%eax
+  9a:	05 08 07 d9 00       	add    $0xd90708,%eax
   9f:	00 00                	add    %al,(%eax)
-  a1:	12 39                	adc    (%ecx),%bh
+  a1:	12 17                	adc    (%edi),%dl
   a3:	02 00                	add    (%eax),%al
   a5:	00 06                	add    %al,(%esi)
   a7:	10 8d 00 00 00 05    	adc    %cl,0x5000000(%ebp)
   ad:	03 84 92 00 00 0d 99 	add    -0x66f30000(%edx,%edx,4),%eax
   b4:	00 00                	add    %al,(%eax)
-  b6:	00 05 01 06 ec 00    	add    %al,0xec0601
+  b6:	00 05 01 06 ca 00    	add    %al,0xca0601
   bc:	00 00                	add    %al,(%eax)
   be:	19 92 00 00 00 1a    	sbb    %edx,0x1a000000(%edx)
   c4:	92                   	xchg   %eax,%edx
@@ -3144,9 +3145,9 @@ Disassembly of section .debug_info:
   d0:	00 00                	add    %al,(%eax)
   d2:	00 05 03 28 93 00    	add    %al,0x932803
   d8:	00 12                	add    %dl,(%edx)
-  da:	2e 02 00             	add    %cs:(%eax),%al
-  dd:	00 1a                	add    %bl,(%edx)
-  df:	07                   	pop    %es
+  da:	0c 02                	or     $0x2,%al
+  dc:	00 00                	add    %al,(%eax)
+  de:	1a 07                	sbb    (%edi),%al
   e0:	c5 00                	lds    (%eax),%eax
   e2:	00 00                	add    %al,(%eax)
   e4:	05 03 80 92 00       	add    $0x928003,%eax
@@ -3159,11 +3160,13 @@ Disassembly of section .debug_info:
   fb:	00 00                	add    %al,(%eax)
   fd:	27                   	daa
   fe:	00 1b                	add    %bl,(%ebx)
- 100:	25 02 00 00 01       	and    $0x1000002,%eax
- 105:	30 0d ca 00 00 00    	xor    %cl,0xca
+ 100:	03 02                	add    (%edx),%eax
+ 102:	00 00                	add    %al,(%eax)
+ 104:	01 30                	add    %esi,(%eax)
+ 106:	0d ca 00 00 00       	or     $0xca,%eax
  10b:	05 03 00 93 00       	add    $0x930003,%eax
  110:	00 02                	add    %al,(%edx)
- 112:	d2 00                	rolb   %cl,(%eax)
+ 112:	b0 00                	mov    $0x0,%al
  114:	00 00                	add    %al,(%eax)
  116:	8d 32                	lea    (%edx),%esi
  118:	8d 00                	lea    (%eax),%eax
@@ -3176,14 +3179,13 @@ Disassembly of section .debug_info:
  130:	00 00                	add    %al,(%eax)
  132:	00 0c 00             	add    %cl,(%eax,%eax,1)
  135:	00 00                	add    %al,(%eax)
- 137:	0a e1                	or     %cl,%ah
- 139:	04 00                	add    $0x0,%al
- 13b:	00 8d 28 5d 00 00    	add    %cl,0x5d28(%ebp)
- 141:	00 80 00 00 00 7c    	add    %al,0x7c000000(%eax)
- 147:	00 00                	add    %al,(%eax)
+ 137:	0a bf 04 00 00 8d    	or     -0x72fffffc(%edi),%bh
+ 13d:	28 5d 00             	sub    %bl,0x0(%ebp)
+ 140:	00 00                	add    %al,(%eax)
+ 142:	80 00 00             	addb   $0x0,(%eax)
+ 145:	00 7c 00 00          	add    %bh,0x0(%eax,%eax,1)
  149:	00 0a                	add    %cl,(%edx)
- 14b:	a4                   	movsb  %ds:(%esi),%es:(%edi)
- 14c:	02 00                	add    (%eax),%al
+ 14b:	82 02 00             	addb   $0x0,(%edx)
  14e:	00 8d 38 5d 00 00    	add    %cl,0x5d38(%ebp)
  154:	00 9b 00 00 00 91    	add    %bl,-0x6f000000(%ebx)
  15a:	00 00                	add    %al,(%eax)
@@ -3197,10 +3199,9 @@ Disassembly of section .debug_info:
  16b:	00 c3                	add    %al,%bl
  16d:	00 00                	add    %al,(%eax)
  16f:	00 13                	add    %dl,(%ebx)
- 171:	68 00 00 00 8f       	push   $0x8f000000
- 176:	0e                   	push   %cs
- 177:	5d                   	pop    %ebp
- 178:	00 00                	add    %al,(%eax)
+ 171:	46                   	inc    %esi
+ 172:	00 00                	add    %al,(%eax)
+ 174:	00 8f 0e 5d 00 00    	add    %cl,0x5d0e(%edi)
  17a:	00 de                	add    %bl,%dh
  17c:	00 00                	add    %al,(%eax)
  17e:	00 d8                	add    %bl,%al
@@ -3210,9 +3211,9 @@ Disassembly of section .debug_info:
  187:	00 68 01             	add    %ch,0x1(%eax)
  18a:	00 00                	add    %al,(%eax)
  18c:	00 02                	add    %al,(%edx)
- 18e:	a7                   	cmpsl  %es:(%edi),%ds:(%esi)
- 18f:	00 00                	add    %al,(%eax)
- 191:	00 78 c5             	add    %bh,-0x3b(%eax)
+ 18e:	85 00                	test   %eax,(%eax)
+ 190:	00 00                	add    %al,(%eax)
+ 192:	78 c5                	js     159 <PR_BOOTABLE+0xd9>
  194:	8c 00                	mov    %es,(%eax)
  196:	00 6d 00             	add    %ch,0x0(%ebp)
  199:	00 00                	add    %al,(%eax)
@@ -3221,7 +3222,7 @@ Disassembly of section .debug_info:
  1a5:	00 78 17             	add    %bh,0x17(%eax)
  1a8:	74 03                	je     1ad <PR_BOOTABLE+0x12d>
  1aa:	00 00                	add    %al,(%eax)
- 1ac:	02 91 00 0b a4 02    	add    0x2a40b00(%ecx),%dl
+ 1ac:	02 91 00 0b 82 02    	add    0x2820b00(%ecx),%dl
  1b2:	00 00                	add    %al,(%eax)
  1b4:	78 25                	js     1db <PR_BOOTABLE+0x15b>
  1b6:	5d                   	pop    %ebp
@@ -3424,12 +3425,12 @@ Disassembly of section .debug_info:
  396:	00 00                	add    %al,(%eax)
  398:	00 1f                	add    %bl,(%edi)
  39a:	04 20                	add    $0x20,%al
- 39c:	6f                   	outsl  %ds:(%esi),(%dx)
+ 39c:	4d                   	dec    %ebp
  39d:	00 00                	add    %al,(%eax)
  39f:	00 01                	add    %al,(%ecx)
  3a1:	71 0d                	jno    3b0 <PR_BOOTABLE+0x330>
  3a3:	01 02                	add    %eax,(%edx)
- 3a5:	f1                   	int1
+ 3a5:	cf                   	iret
  3a6:	00 00                	add    %al,(%eax)
  3a8:	00 68 8c             	add    %ch,-0x74(%eax)
  3ab:	8c 00                	mov    %es,(%eax)
@@ -3470,9 +3471,7 @@ Disassembly of section .debug_info:
  3f9:	10 67 00             	adc    %ah,0x0(%edi)
  3fc:	00 00                	add    %al,(%eax)
  3fe:	10 00                	adc    %al,(%eax)
- 400:	02 de                	add    %dh,%bl
- 402:	00 00                	add    %al,(%eax)
- 404:	00 62 72             	add    %ah,0x72(%edx)
+ 400:	02 bc 00 00 00 62 72 	add    0x72620000(%eax,%eax,1),%bh
  407:	8c 00                	mov    %es,(%eax)
  409:	00 1a                	add    %bl,(%edx)
  40b:	00 00                	add    %al,(%eax)
@@ -3514,18 +3513,13 @@ Disassembly of section .debug_info:
  456:	67 00 00             	add    %al,(%bx,%si)
  459:	00 0a                	add    %cl,(%edx)
  45b:	00 02                	add    %al,(%edx)
- 45d:	1b 01                	sbb    (%ecx),%eax
- 45f:	00 00                	add    %al,(%eax)
- 461:	52                   	push   %edx
- 462:	1c 8c                	sbb    $0x8c,%al
- 464:	00 00                	add    %al,(%eax)
- 466:	56                   	push   %esi
- 467:	00 00                	add    %al,(%eax)
- 469:	00 01                	add    %al,(%ecx)
- 46b:	9c                   	pushf
- 46c:	b2 04                	mov    $0x4,%dl
- 46e:	00 00                	add    %al,(%eax)
- 470:	06                   	push   %es
+ 45d:	f9                   	stc
+ 45e:	00 00                	add    %al,(%eax)
+ 460:	00 52 1c             	add    %dl,0x1c(%edx)
+ 463:	8c 00                	mov    %es,(%eax)
+ 465:	00 56 00             	add    %dl,0x0(%esi)
+ 468:	00 00                	add    %al,(%eax)
+ 46a:	01 9c b2 04 00 00 06 	add    %ebx,0x6000004(%edx,%esi,4)
  471:	6e                   	outsb  %ds:(%esi),(%dx)
  472:	00 52 0f             	add    %dl,0xf(%edx)
  475:	56                   	push   %esi
@@ -3539,12 +3533,12 @@ Disassembly of section .debug_info:
  485:	17                   	pop    %ss
  486:	c5 00                	lds    (%eax),%eax
  488:	00 00                	add    %al,(%eax)
- 48a:	02 91 04 0b 34 02    	add    0x2340b04(%ecx),%dl
+ 48a:	02 91 04 0b 12 02    	add    0x2120b04(%ecx),%dl
  490:	00 00                	add    %al,(%eax)
  492:	52                   	push   %edx
  493:	20 56 00             	and    %dl,0x0(%esi)
  496:	00 00                	add    %al,(%eax)
- 498:	02 91 08 0b 3d 04    	add    0x43d0b08(%ecx),%dl
+ 498:	02 91 08 0b 1b 04    	add    0x41b0b08(%ecx),%dl
  49e:	00 00                	add    %al,(%eax)
  4a0:	52                   	push   %edx
  4a1:	2c c5                	sub    $0xc5,%al
@@ -3558,8 +3552,8 @@ Disassembly of section .debug_info:
  4b4:	00 00                	add    %al,(%eax)
  4b6:	20 02                	and    %al,(%edx)
  4b8:	00 00                	add    %al,(%eax)
- 4ba:	13 18                	adc    (%eax),%ebx
- 4bc:	02 00                	add    (%eax),%al
+ 4ba:	13 f6                	adc    %esi,%esi
+ 4bc:	01 00                	add    %eax,(%eax)
  4be:	00 54 0c 56          	add    %dl,0x56(%esp,%ecx,1)
  4c2:	00 00                	add    %al,(%eax)
  4c4:	00 48 02             	add    %cl,0x2(%eax)
@@ -3570,13 +3564,17 @@ Disassembly of section .debug_info:
  4d2:	b2 04                	mov    $0x4,%dl
  4d4:	00 00                	add    %al,(%eax)
  4d6:	00 02                	add    %al,(%edx)
- 4d8:	1d 02 00 00 45       	sbb    $0x45000002,%eax
- 4dd:	eb 8b                	jmp    46a <PR_BOOTABLE+0x3ea>
- 4df:	00 00                	add    %al,(%eax)
- 4e1:	31 00                	xor    %eax,(%eax)
- 4e3:	00 00                	add    %al,(%eax)
- 4e5:	01 9c 0f 05 00 00 03 	add    %ebx,0x3000005(%edi,%ecx,1)
- 4ec:	73 00                	jae    4ee <PR_BOOTABLE+0x46e>
+ 4d8:	fb                   	sti
+ 4d9:	01 00                	add    %eax,(%eax)
+ 4db:	00 45 eb             	add    %al,-0x15(%ebp)
+ 4de:	8b 00                	mov    (%eax),%eax
+ 4e0:	00 31                	add    %dh,(%ecx)
+ 4e2:	00 00                	add    %al,(%eax)
+ 4e4:	00 01                	add    %al,(%ecx)
+ 4e6:	9c                   	pushf
+ 4e7:	0f 05                	syscall
+ 4e9:	00 00                	add    %al,(%eax)
+ 4eb:	03 73 00             	add    0x0(%ebx),%esi
  4ee:	45                   	inc    %ebp
  4ef:	13 c5                	adc    %ebp,%eax
  4f1:	00 00                	add    %al,(%eax)
@@ -3608,21 +3606,25 @@ Disassembly of section .debug_info:
  52c:	8b 00                	mov    (%eax),%eax
  52e:	00 0f                	add    %cl,(%edi)
  530:	05 00 00 00 16       	add    $0x16000000,%eax
- 535:	38 01                	cmp    %al,(%ecx)
- 537:	00 00                	add    %al,(%eax)
- 539:	3b 56 00             	cmp    0x0(%esi),%edx
- 53c:	00 00                	add    %al,(%eax)
- 53e:	d8 8b 00 00 13 00    	fmuls  0x130000(%ebx)
- 544:	00 00                	add    %al,(%eax)
- 546:	01 9c 4a 05 00 00 06 	add    %ebx,0x6000005(%edx,%ecx,2)
- 54d:	73 00                	jae    54f <PR_BOOTABLE+0x4cf>
- 54f:	3b 18                	cmp    (%eax),%ebx
- 551:	4a                   	dec    %edx
- 552:	05 00 00 bf 02       	add    $0x2bf0000,%eax
- 557:	00 00                	add    %al,(%eax)
- 559:	b7 02                	mov    $0x2,%bh
- 55b:	00 00                	add    %al,(%eax)
- 55d:	07                   	pop    %es
+ 535:	16                   	push   %ss
+ 536:	01 00                	add    %eax,(%eax)
+ 538:	00 3b                	add    %bh,(%ebx)
+ 53a:	56                   	push   %esi
+ 53b:	00 00                	add    %al,(%eax)
+ 53d:	00 d8                	add    %bl,%al
+ 53f:	8b 00                	mov    (%eax),%eax
+ 541:	00 13                	add    %dl,(%ebx)
+ 543:	00 00                	add    %al,(%eax)
+ 545:	00 01                	add    %al,(%ecx)
+ 547:	9c                   	pushf
+ 548:	4a                   	dec    %edx
+ 549:	05 00 00 06 73       	add    $0x73060000,%eax
+ 54e:	00 3b                	add    %bh,(%ebx)
+ 550:	18 4a 05             	sbb    %cl,0x5(%edx)
+ 553:	00 00                	add    %al,(%eax)
+ 555:	bf 02 00 00 b7       	mov    $0xb7000002,%edi
+ 55a:	02 00                	add    (%eax),%al
+ 55c:	00 07                	add    %al,(%edi)
  55e:	6e                   	outsb  %ds:(%esi),(%dx)
  55f:	00 3d 09 56 00 00    	add    %bh,0x5609
  565:	00 f5                	add    %dh,%ch
@@ -3631,7 +3633,7 @@ Disassembly of section .debug_info:
  56b:	02 00                	add    (%eax),%al
  56d:	00 00                	add    %al,(%eax)
  56f:	0d 9e 00 00 00       	or     $0x9e,%eax
- 574:	02 a2 00 00 00 32    	add    0x32000000(%edx),%ah
+ 574:	02 80 00 00 00 32    	add    0x32000000(%eax),%al
  57a:	a6                   	cmpsb  %es:(%edi),%ds:(%esi)
  57b:	8c 00                	mov    %es,(%eax)
  57d:	00 1f                	add    %bl,(%edi)
@@ -3650,10 +3652,12 @@ Disassembly of section .debug_info:
  5a0:	00 00                	add    %al,(%eax)
  5a2:	15 c5 8c 00 00       	adc    $0x8cc5,%eax
  5a7:	d2 05 00 00 00 02    	rolb   %cl,0x2000000
- 5ad:	9c                   	pushf
- 5ae:	00 00                	add    %al,(%eax)
- 5b0:	00 28                	add    %ch,(%eax)
- 5b2:	c1 8b 00 00 17 00 00 	rorl   $0x0,0x170000(%ebx)
+ 5ad:	7a 00                	jp     5af <PR_BOOTABLE+0x52f>
+ 5af:	00 00                	add    %al,(%eax)
+ 5b1:	28 c1                	sub    %al,%cl
+ 5b3:	8b 00                	mov    (%eax),%eax
+ 5b5:	00 17                	add    %dl,(%edi)
+ 5b7:	00 00                	add    %al,(%eax)
  5b9:	00 01                	add    %al,(%ecx)
  5bb:	9c                   	pushf
  5bc:	b1 05                	mov    $0x5,%cl
@@ -3665,18 +3669,21 @@ Disassembly of section .debug_info:
  5c9:	02 91 00 04 d2 8b    	add    -0x742dfc00(%ecx),%dl
  5cf:	00 00                	add    %al,(%eax)
  5d1:	05 06 00 00 00       	add    $0x6,%eax
- 5d6:	02 90 00 00 00 23    	add    0x23000000(%eax),%dl
- 5dc:	b4 8b                	mov    $0x8b,%ah
- 5de:	00 00                	add    %al,(%eax)
- 5e0:	0d 00 00 00 01       	or     $0x1000000,%eax
- 5e5:	9c                   	pushf
- 5e6:	d2 05 00 00 03 72    	rolb   %cl,0x72030000
- 5ec:	00 23                	add    %ah,(%ebx)
- 5ee:	0f 56 00             	orps   (%eax),%xmm0
- 5f1:	00 00                	add    %al,(%eax)
- 5f3:	02 91 00 00 02 78    	add    0x78020000(%ecx),%dl
- 5f9:	00 00                	add    %al,(%eax)
- 5fb:	00 1d 72 8b 00 00    	add    %bl,0x8b72
+ 5d6:	02 6e 00             	add    0x0(%esi),%ch
+ 5d9:	00 00                	add    %al,(%eax)
+ 5db:	23 b4 8b 00 00 0d 00 	and    0xd0000(%ebx,%ecx,4),%esi
+ 5e2:	00 00                	add    %al,(%eax)
+ 5e4:	01 9c d2 05 00 00 03 	add    %ebx,0x3000005(%edx,%edx,8)
+ 5eb:	72 00                	jb     5ed <PR_BOOTABLE+0x56d>
+ 5ed:	23 0f                	and    (%edi),%ecx
+ 5ef:	56                   	push   %esi
+ 5f0:	00 00                	add    %al,(%eax)
+ 5f2:	00 02                	add    %al,(%edx)
+ 5f4:	91                   	xchg   %eax,%ecx
+ 5f5:	00 00                	add    %al,(%eax)
+ 5f7:	02 56 00             	add    0x0(%esi),%dl
+ 5fa:	00 00                	add    %al,(%eax)
+ 5fc:	1d 72 8b 00 00       	sbb    $0x8b72,%eax
  601:	42                   	inc    %edx
  602:	00 00                	add    %al,(%eax)
  604:	00 01                	add    %al,(%ecx)
@@ -3693,7 +3700,7 @@ Disassembly of section .debug_info:
  622:	8b 00                	mov    (%eax),%eax
  624:	00 05 06 00 00 00    	add    %al,0x6
  62a:	16                   	push   %ss
- 62b:	20 01                	and    %al,(%ecx)
+ 62b:	fe 00                	incb   (%eax)
  62d:	00 00                	add    %al,(%eax)
  62f:	0f 56 00             	orps   (%eax),%xmm0
  632:	00 00                	add    %al,(%eax)
@@ -3719,22 +3726,22 @@ Disassembly of section .debug_info:
  659:	00 00                	add    %al,(%eax)
  65b:	10 03                	adc    %al,(%ebx)
  65d:	00 00                	add    %al,(%eax)
- 65f:	0a 8a 00 00 00 0f    	or     0xf000000(%edx),%cl
- 665:	1c 56                	sbb    $0x56,%al
- 667:	00 00                	add    %al,(%eax)
- 669:	00 25 03 00 00 21    	add    %ah,0x21000003
+ 65f:	0a 68 00             	or     0x0(%eax),%ch
+ 662:	00 00                	add    %al,(%eax)
+ 664:	0f 1c 56 00          	nopl   0x0(%esi)
+ 668:	00 00                	add    %al,(%eax)
+ 66a:	25 03 00 00 21       	and    $0x21000003,%eax
  66f:	03 00                	add    (%eax),%eax
  671:	00 0a                	add    %cl,(%edx)
- 673:	95                   	xchg   %eax,%ebp
- 674:	00 00                	add    %al,(%eax)
- 676:	00 0f                	add    %cl,(%edi)
- 678:	2f                   	das
- 679:	4a                   	dec    %edx
- 67a:	05 00 00 40 03       	add    $0x3400000,%eax
- 67f:	00 00                	add    %al,(%eax)
- 681:	32 03                	xor    (%ebx),%al
- 683:	00 00                	add    %al,(%eax)
- 685:	07                   	pop    %es
+ 673:	73 00                	jae    675 <PR_BOOTABLE+0x5f5>
+ 675:	00 00                	add    %al,(%eax)
+ 677:	0f 2f 4a 05          	comiss 0x5(%edx),%xmm1
+ 67b:	00 00                	add    %al,(%eax)
+ 67d:	40                   	inc    %eax
+ 67e:	03 00                	add    (%eax),%eax
+ 680:	00 32                	add    %dh,(%edx)
+ 682:	03 00                	add    (%eax),%eax
+ 684:	00 07                	add    %al,(%edi)
  686:	6c                   	insb   (%dx),%es:(%edi)
  687:	00 11                	add    %dl,(%ecx)
  689:	09 56 00             	or     %edx,0x0(%esi)
@@ -3746,9 +3753,10 @@ Disassembly of section .debug_info:
  69a:	00 7b 06             	add    %bh,0x6(%ebx)
  69d:	00 00                	add    %al,(%eax)
  69f:	00 02                	add    %al,(%edx)
- 6a1:	f6 00 00             	testb  $0x0,(%eax)
- 6a4:	00 08                	add    %cl,(%eax)
- 6a6:	26 8b 00             	mov    %es:(%eax),%eax
+ 6a1:	d4 00                	aam    $0x0
+ 6a3:	00 00                	add    %al,(%eax)
+ 6a5:	08 26                	or     %ah,(%esi)
+ 6a7:	8b 00                	mov    (%eax),%eax
  6a9:	00 1b                	add    %bl,(%ebx)
  6ab:	00 00                	add    %al,(%eax)
  6ad:	00 01                	add    %al,(%ecx)
@@ -3757,7 +3765,7 @@ Disassembly of section .debug_info:
  6b4:	03 6c 00 08          	add    0x8(%eax,%eax,1),%ebp
  6b8:	0f 56 00             	orps   (%eax),%xmm0
  6bb:	00 00                	add    %al,(%eax)
- 6bd:	02 91 00 0b 8a 00    	add    0x8a0b00(%ecx),%dl
+ 6bd:	02 91 00 0b 68 00    	add    0x680b00(%ecx),%dl
  6c3:	00 00                	add    %al,(%eax)
  6c5:	08 16                	or     %dl,(%esi)
  6c7:	56                   	push   %esi
@@ -3778,50 +3786,53 @@ Disassembly of section .debug_info:
  6e7:	00 cf                	add    %cl,%bh
  6e9:	03 00                	add    (%eax),%eax
  6eb:	00 00                	add    %al,(%eax)
- 6ed:	21 bf 00 00 00 02    	and    %edi,0x2000000(%edi)
+ 6ed:	21 9d 00 00 00 02    	and    %ebx,0x2000000(%ebp)
  6f3:	29 14 03             	sub    %edx,(%ebx,%eax,1)
  6f6:	f8                   	clc
  6f7:	06                   	push   %es
  6f8:	00 00                	add    %al,(%eax)
- 6fa:	09 13                	or     %edx,(%ebx)
- 6fc:	02 00                	add    (%eax),%al
+ 6fa:	09 f1                	or     %esi,%ecx
+ 6fc:	01 00                	add    %eax,(%eax)
  6fe:	00 29                	add    %ch,(%ecx)
  700:	1d 56 00 00 00       	sbb    $0x56,%eax
- 705:	09 59 04             	or     %ebx,0x4(%ecx)
- 708:	00 00                	add    %al,(%eax)
- 70a:	29 29                	sub    %ebp,(%ecx)
- 70c:	74 03                	je     711 <PR_BOOTABLE+0x691>
- 70e:	00 00                	add    %al,(%eax)
- 710:	22 63 6e             	and    0x6e(%ebx),%ah
- 713:	74 00                	je     715 <PR_BOOTABLE+0x695>
- 715:	02 29                	add    (%ecx),%ch
- 717:	33 56 00             	xor    0x0(%esi),%edx
- 71a:	00 00                	add    %al,(%eax)
- 71c:	00 23                	add    %ah,(%ebx)
- 71e:	69 6e 62 00 02 22 17 	imul   $0x17220200,0x62(%esi),%ebp
+ 705:	09 37                	or     %esi,(%edi)
+ 707:	04 00                	add    $0x0,%al
+ 709:	00 29                	add    %ch,(%ecx)
+ 70b:	29 74 03 00          	sub    %esi,0x0(%ebx,%eax,1)
+ 70f:	00 22                	add    %ah,(%edx)
+ 711:	63 6e 74             	arpl   %ebp,0x74(%esi)
+ 714:	00 02                	add    %al,(%edx)
+ 716:	29 33                	sub    %esi,(%ebx)
+ 718:	56                   	push   %esi
+ 719:	00 00                	add    %al,(%eax)
+ 71b:	00 00                	add    %al,(%eax)
+ 71d:	23 69 6e             	and    0x6e(%ecx),%ebp
+ 720:	62 00                	bound  %eax,(%eax)
+ 722:	02 22                	add    (%edx),%ah
+ 724:	17                   	pop    %ss
  725:	2d 00 00 00 03       	sub    $0x3000000,%eax
  72a:	21 07                	and    %eax,(%edi)
  72c:	00 00                	add    %al,(%eax)
- 72e:	09 13                	or     %edx,(%ebx)
- 730:	02 00                	add    (%eax),%al
+ 72e:	09 f1                	or     %esi,%ecx
+ 730:	01 00                	add    %eax,(%eax)
  732:	00 22                	add    %ah,(%edx)
  734:	1f                   	pop    %ds
  735:	56                   	push   %esi
  736:	00 00                	add    %al,(%eax)
- 738:	00 24 0e             	add    %ah,(%esi,%ecx,1)
- 73b:	02 00                	add    (%eax),%al
+ 738:	00 24 ec             	add    %ah,(%esp,%ebp,8)
+ 73b:	01 00                	add    %eax,(%eax)
  73d:	00 02                	add    %al,(%edx)
  73f:	24 0d                	and    $0xd,%al
  741:	2d 00 00 00 00       	sub    $0x0,%eax
- 746:	25 ba 00 00 00       	and    $0xba,%eax
+ 746:	25 98 00 00 00       	and    $0x98,%eax
  74b:	02 18                	add    (%eax),%bl
  74d:	14 03                	adc    $0x3,%al
- 74f:	09 13                	or     %edx,(%ebx)
- 751:	02 00                	add    (%eax),%al
+ 74f:	09 f1                	or     %esi,%ecx
+ 751:	01 00                	add    %eax,(%eax)
  753:	00 18                	add    %bl,(%eax)
  755:	1d 56 00 00 00       	sbb    $0x56,%eax
- 75a:	09 0e                	or     %ecx,(%esi)
- 75c:	02 00                	add    (%eax),%al
+ 75a:	09 ec                	or     %ebp,%esp
+ 75c:	01 00                	add    %eax,(%eax)
  75e:	00 18                	add    %bl,(%eax)
  760:	2b 2d 00 00 00 00    	sub    0x0,%ebp
  766:	00 45 07             	add    %al,0x7(%ebp)
@@ -3829,77 +3840,79 @@ Disassembly of section .debug_info:
  76b:	05 00 01 04 83       	add    $0x83040100,%eax
  770:	02 00                	add    (%eax),%al
  772:	00 13                	add    %dl,(%ebx)
- 774:	3f                   	aas
- 775:	01 00                	add    %eax,(%eax)
- 777:	00 1d 7d 00 00 00    	add    %bl,0x7d
- 77d:	00 00                	add    %al,(%eax)
- 77f:	00 00                	add    %al,(%eax)
- 781:	73 8d                	jae    710 <PR_BOOTABLE+0x690>
+ 774:	1d 01 00 00 1d       	sbb    $0x1d000001,%eax
+ 779:	5b                   	pop    %ebx
+ 77a:	00 00                	add    %al,(%eax)
+ 77c:	00 00                	add    %al,(%eax)
+ 77e:	00 00                	add    %al,(%eax)
+ 780:	00 73 8d             	add    %dh,-0x73(%ebx)
  783:	00 00                	add    %al,(%eax)
  785:	63 01                	arpl   %eax,(%ecx)
  787:	00 00                	add    %al,(%eax)
  789:	78 04                	js     78f <PR_BOOTABLE+0x70f>
  78b:	00 00                	add    %al,(%eax)
- 78d:	05 01 06 e5 00       	add    $0xe50601,%eax
+ 78d:	05 01 06 c3 00       	add    $0xc30601,%eax
  792:	00 00                	add    %al,(%eax)
- 794:	03 b2 00 00 00 0d    	add    0xd000000(%edx),%esi
+ 794:	03 90 00 00 00 0d    	add    0xd000000(%eax),%edx
  79a:	1c 38                	sbb    $0x38,%al
  79c:	00 00                	add    %al,(%eax)
- 79e:	00 05 01 08 e3 00    	add    %al,0xe30801
+ 79e:	00 05 01 08 c1 00    	add    %al,0xc10801
  7a4:	00 00                	add    %al,(%eax)
- 7a6:	05 02 05 80 00       	add    $0x800502,%eax
+ 7a6:	05 02 05 5e 00       	add    $0x5e0502,%eax
  7ab:	00 00                	add    %al,(%eax)
- 7ad:	03 cb                	add    %ebx,%ecx
- 7af:	03 00                	add    (%eax),%eax
- 7b1:	00 0f                	add    %cl,(%edi)
+ 7ad:	03 a9 03 00 00 0f    	add    0xf000003(%ecx),%ebp
  7b3:	1c 51                	sbb    $0x51,%al
  7b5:	00 00                	add    %al,(%eax)
- 7b7:	00 05 02 07 25 01    	add    %al,0x1250702
+ 7b7:	00 05 02 07 03 01    	add    %al,0x1030702
  7bd:	00 00                	add    %al,(%eax)
- 7bf:	03 13                	add    (%ebx),%edx
- 7c1:	01 00                	add    %eax,(%eax)
+ 7bf:	03 f1                	add    %ecx,%esi
+ 7c1:	00 00                	add    %al,(%eax)
  7c3:	00 10                	add    %dl,(%eax)
  7c5:	1c 63                	sbb    $0x63,%al
  7c7:	00 00                	add    %al,(%eax)
  7c9:	00 14 04             	add    %dl,(%esp,%eax,1)
  7cc:	05 69 6e 74 00       	add    $0x746e69,%eax
- 7d1:	03 12                	add    (%edx),%edx
- 7d3:	01 00                	add    %eax,(%eax)
+ 7d1:	03 f0                	add    %eax,%esi
+ 7d3:	00 00                	add    %al,(%eax)
  7d5:	00 11                	add    %dl,(%ecx)
  7d7:	1c 75                	sbb    $0x75,%al
  7d9:	00 00                	add    %al,(%eax)
- 7db:	00 05 04 07 05 01    	add    %al,0x1050704
+ 7db:	00 05 04 07 e3 00    	add    %al,0xe30704
  7e1:	00 00                	add    %al,(%eax)
- 7e3:	05 08 05 c4 00       	add    $0xc40508,%eax
+ 7e3:	05 08 05 a2 00       	add    $0xa20508,%eax
  7e8:	00 00                	add    %al,(%eax)
- 7ea:	03 85 02 00 00 13    	add    0x13000002(%ebp),%eax
- 7f0:	1c 8e                	sbb    $0x8e,%al
+ 7ea:	03 63 02             	add    0x2(%ebx),%esp
+ 7ed:	00 00                	add    %al,(%eax)
+ 7ef:	13 1c 8e             	adc    (%esi,%ecx,4),%ebx
  7f2:	00 00                	add    %al,(%eax)
- 7f4:	00 05 08 07 fb 00    	add    %al,0xfb0708
+ 7f4:	00 05 08 07 d9 00    	add    %al,0xd90708
  7fa:	00 00                	add    %al,(%eax)
  7fc:	0a 10                	or     (%eax),%dl
  7fe:	5e                   	pop    %esi
  7ff:	05 e5 00 00 00       	add    $0xe5,%eax
- 804:	01 bd 03 00 00 5f    	add    %edi,0x5f000003(%ebp)
+ 804:	01 9b 03 00 00 5f    	add    %ebx,0x5f000003(%ebx)
  80a:	11 2d 00 00 00 00    	adc    %ebp,0x0
- 810:	01 9f 03 00 00 62    	add    %ebx,0x62000003(%edi)
- 816:	11 e5                	adc    %esp,%ebp
- 818:	00 00                	add    %al,(%eax)
- 81a:	00 01                	add    %al,(%ecx)
- 81c:	0f 69 64 00 63       	punpckhwd 0x63(%eax,%eax,1),%mm4
- 821:	11 2d 00 00 00 04    	adc    %ebp,0x4000000
- 827:	01 4b 04             	add    %ecx,0x4(%ebx)
- 82a:	00 00                	add    %al,(%eax)
- 82c:	67 11 e5             	addr16 adc %esp,%ebp
- 82f:	00 00                	add    %al,(%eax)
- 831:	00 05 01 8f 04 00    	add    %al,0x48f01
+ 810:	01 7d 03             	add    %edi,0x3(%ebp)
+ 813:	00 00                	add    %al,(%eax)
+ 815:	62 11                	bound  %edx,(%ecx)
+ 817:	e5 00                	in     $0x0,%eax
+ 819:	00 00                	add    %al,(%eax)
+ 81b:	01 0f                	add    %ecx,(%edi)
+ 81d:	69 64 00 63 11 2d 00 	imul   $0x2d11,0x63(%eax,%eax,1),%esp
+ 824:	00 
+ 825:	00 04 01             	add    %al,(%ecx,%eax,1)
+ 828:	29 04 00             	sub    %eax,(%eax,%eax,1)
+ 82b:	00 67 11             	add    %ah,0x11(%edi)
+ 82e:	e5 00                	in     $0x0,%eax
+ 830:	00 00                	add    %al,(%eax)
+ 832:	05 01 6d 04 00       	add    $0x46d01,%eax
  837:	00 68 12             	add    %ch,0x12(%eax)
  83a:	6a 00                	push   $0x0
  83c:	00 00                	add    %al,(%eax)
  83e:	08 01                	or     %al,(%ecx)
- 840:	34 05                	xor    $0x5,%al
- 842:	00 00                	add    %al,(%eax)
- 844:	69 12 6a 00 00 00    	imul   $0x6a,(%edx),%edx
+ 840:	12 05 00 00 69 12    	adc    0x12690000,%al
+ 846:	6a 00                	push   $0x0
+ 848:	00 00                	add    %al,(%eax)
  84a:	0c 00                	or     $0x0,%al
  84c:	06                   	push   %es
  84d:	2d 00 00 00 f5       	sub    $0xf5000000,%eax
@@ -3914,20 +3927,19 @@ Disassembly of section .debug_info:
  866:	37                   	aaa
  867:	01 00                	add    %eax,(%eax)
  869:	00 01                	add    %al,(%ecx)
- 86b:	ab                   	stos   %eax,%es:(%edi)
- 86c:	02 00                	add    (%eax),%al
- 86e:	00 5c 0d 37          	add    %bl,0x37(%ebp,%ecx,1)
- 872:	01 00                	add    %eax,(%eax)
- 874:	00 00                	add    %al,(%eax)
- 876:	0d 3f 02 00 00       	or     $0x23f,%eax
+ 86b:	89 02                	mov    %eax,(%edx)
+ 86d:	00 00                	add    %al,(%eax)
+ 86f:	5c                   	pop    %esp
+ 870:	0d 37 01 00 00       	or     $0x137,%eax
+ 875:	00 0d 1d 02 00 00    	add    %cl,0x21d
  87b:	5d                   	pop    %ebp
  87c:	0d 48 01 00 00       	or     $0x148,%eax
  881:	b4 01                	mov    $0x1,%ah
- 883:	0d 48 03 00 00       	or     $0x348,%eax
+ 883:	0d 26 03 00 00       	or     $0x326,%eax
  888:	6a 12                	push   $0x12
  88a:	58                   	pop    %eax
  88b:	01 00                	add    %eax,(%eax)
- 88d:	00 be 01 0d b8 04    	add    %bh,0x4b80d01(%esi)
+ 88d:	00 be 01 0d 96 04    	add    %bh,0x4960d01(%esi)
  893:	00 00                	add    %al,(%eax)
  895:	6b 0d 68 01 00 00 fe 	imul   $0xfffffffe,0x168,%ecx
  89c:	01 00                	add    %eax,(%eax)
@@ -3960,114 +3972,112 @@ Disassembly of section .debug_info:
  8d9:	75 00                	jne    8db <PR_BOOTABLE+0x85b>
  8db:	00 00                	add    %al,(%eax)
  8dd:	01 00                	add    %eax,(%eax)
- 8df:	03 26                	add    (%esi),%esp
- 8e1:	03 00                	add    (%eax),%eax
- 8e3:	00 6c 0e f5          	add    %ch,-0xb(%esi,%ecx,1)
+ 8df:	03 04 03             	add    (%ebx,%eax,1),%eax
+ 8e2:	00 00                	add    %al,(%eax)
+ 8e4:	6c                   	insb   (%dx),%es:(%edi)
+ 8e5:	0e                   	push   %cs
+ 8e6:	f5                   	cmc
  8e7:	00 00                	add    %al,(%eax)
  8e9:	00 0b                	add    %cl,(%ebx)
- 8eb:	a9 03 00 00 18       	test   $0x18000003,%eax
- 8f0:	76 bf                	jbe    8b1 <PR_BOOTABLE+0x831>
+ 8eb:	87 03                	xchg   %eax,(%ebx)
+ 8ed:	00 00                	add    %al,(%eax)
+ 8ef:	18 76 bf             	sbb    %dh,-0x41(%esi)
  8f2:	01 00                	add    %eax,(%eax)
  8f4:	00 01                	add    %al,(%ecx)
- 8f6:	8a 04 00             	mov    (%eax,%eax,1),%al
- 8f9:	00 77 0e             	add    %dh,0xe(%edi)
+ 8f6:	68 04 00 00 77       	push   $0x77000004
+ 8fb:	0e                   	push   %cs
  8fc:	6a 00                	push   $0x0
  8fe:	00 00                	add    %al,(%eax)
  900:	00 01                	add    %al,(%ecx)
- 902:	54                   	push   %esp
- 903:	04 00                	add    $0x0,%al
+ 902:	32 04 00             	xor    (%eax,%eax,1),%al
  905:	00 78 0e             	add    %bh,0xe(%eax)
  908:	83 00 00             	addl   $0x0,(%eax)
  90b:	00 04 01             	add    %al,(%ecx,%eax,1)
- 90e:	d9 03                	flds   (%ebx)
+ 90e:	b7 03                	mov    $0x3,%bh
  910:	00 00                	add    %al,(%eax)
  912:	79 0e                	jns    922 <PR_BOOTABLE+0x8a2>
  914:	83 00 00             	addl   $0x0,(%eax)
  917:	00 0c 01             	add    %cl,(%ecx,%eax,1)
- 91a:	2e 03 00             	add    %cs:(%eax),%eax
- 91d:	00 7a 0e             	add    %bh,0xe(%edx)
+ 91a:	0c 03                	or     $0x3,%al
+ 91c:	00 00                	add    %al,(%eax)
+ 91e:	7a 0e                	jp     92e <PR_BOOTABLE+0x8ae>
  920:	6a 00                	push   $0x0
  922:	00 00                	add    %al,(%eax)
  924:	14 00                	adc    $0x0,%al
- 926:	03 52 03             	add    0x3(%edx),%edx
- 929:	00 00                	add    %al,(%eax)
- 92b:	7b 0e                	jnp    93b <PR_BOOTABLE+0x8bb>
+ 926:	03 30                	add    (%eax),%esi
+ 928:	03 00                	add    (%eax),%eax
+ 92a:	00 7b 0e             	add    %bh,0xe(%ebx)
  92d:	83 01 00             	addl   $0x0,(%ecx)
  930:	00 0b                	add    %cl,(%ebx)
- 932:	48                   	dec    %eax
- 933:	02 00                	add    (%eax),%al
+ 932:	26 02 00             	add    %es:(%eax),%al
  935:	00 34 83             	add    %dh,(%ebx,%eax,4)
  938:	8a 02                	mov    (%edx),%al
  93a:	00 00                	add    %al,(%eax)
- 93c:	01 43 04             	add    %eax,0x4(%ebx)
- 93f:	00 00                	add    %al,(%eax)
- 941:	84 0e                	test   %cl,(%esi)
- 943:	6a 00                	push   $0x0
- 945:	00 00                	add    %al,(%eax)
+ 93c:	01 21                	add    %esp,(%ecx)
+ 93e:	04 00                	add    $0x0,%al
+ 940:	00 84 0e 6a 00 00 00 	add    %al,0x6a(%esi,%ecx,1)
  947:	00 01                	add    %al,(%ecx)
- 949:	14 04                	adc    $0x4,%al
- 94b:	00 00                	add    %al,(%eax)
- 94d:	85 0d 8a 02 00 00    	test   %ecx,0x28a
- 953:	04 01                	add    $0x1,%al
- 955:	2c 03                	sub    $0x3,%al
+ 949:	f2 03 00             	repnz add (%eax),%eax
+ 94c:	00 85 0d 8a 02 00    	add    %al,0x28a0d(%ebp)
+ 952:	00 04 01             	add    %al,(%ecx,%eax,1)
+ 955:	0a 03                	or     (%ebx),%al
  957:	00 00                	add    %al,(%eax)
  959:	86 0e                	xchg   %cl,(%esi)
  95b:	46                   	inc    %esi
  95c:	00 00                	add    %al,(%eax)
  95e:	00 10                	add    %dl,(%eax)
- 960:	01 c6                	add    %eax,%esi
- 962:	02 00                	add    (%eax),%al
- 964:	00 87 0e 46 00 00    	add    %al,0x460e(%edi)
+ 960:	01 a4 02 00 00 87 0e 	add    %esp,0xe870000(%edx,%eax,1)
+ 967:	46                   	inc    %esi
+ 968:	00 00                	add    %al,(%eax)
  96a:	00 12                	add    %dl,(%edx)
- 96c:	01 82 03 00 00 88    	add    %eax,-0x77fffffd(%edx)
- 972:	0e                   	push   %cs
+ 96c:	01 60 03             	add    %esp,0x3(%eax)
+ 96f:	00 00                	add    %al,(%eax)
+ 971:	88 0e                	mov    %cl,(%esi)
  973:	6a 00                	push   $0x0
  975:	00 00                	add    %al,(%eax)
  977:	14 01                	adc    $0x1,%al
- 979:	7d 02                	jge    97d <PR_BOOTABLE+0x8fd>
- 97b:	00 00                	add    %al,(%eax)
- 97d:	89 0e                	mov    %ecx,(%esi)
- 97f:	6a 00                	push   $0x0
- 981:	00 00                	add    %al,(%eax)
- 983:	18 01                	sbb    %al,(%ecx)
- 985:	2e 04 00             	cs add $0x0,%al
- 988:	00 8a 0e 6a 00 00    	add    %cl,0x6a0e(%edx)
- 98e:	00 1c 01             	add    %bl,(%ecx,%eax,1)
- 991:	67 04 00             	addr16 add $0x0,%al
+ 979:	5b                   	pop    %ebx
+ 97a:	02 00                	add    (%eax),%al
+ 97c:	00 89 0e 6a 00 00    	add    %cl,0x6a0e(%ecx)
+ 982:	00 18                	add    %bl,(%eax)
+ 984:	01 0c 04             	add    %ecx,(%esp,%eax,1)
+ 987:	00 00                	add    %al,(%eax)
+ 989:	8a 0e                	mov    (%esi),%cl
+ 98b:	6a 00                	push   $0x0
+ 98d:	00 00                	add    %al,(%eax)
+ 98f:	1c 01                	sbb    $0x1,%al
+ 991:	45                   	inc    %ebp
+ 992:	04 00                	add    $0x0,%al
  994:	00 8b 0e 6a 00 00    	add    %cl,0x6a0e(%ebx)
  99a:	00 20                	add    %ah,(%eax)
- 99c:	01 b6 02 00 00 8c    	add    %esi,-0x73fffffe(%esi)
- 9a2:	0e                   	push   %cs
+ 99c:	01 94 02 00 00 8c 0e 	add    %edx,0xe8c0000(%edx,%eax,1)
  9a3:	6a 00                	push   $0x0
  9a5:	00 00                	add    %al,(%eax)
  9a7:	24 01                	and    $0x1,%al
- 9a9:	3f                   	aas
- 9aa:	03 00                	add    (%eax),%eax
- 9ac:	00 8d 0e 46 00 00    	add    %cl,0x460e(%ebp)
+ 9a9:	1d 03 00 00 8d       	sbb    $0x8d000003,%eax
+ 9ae:	0e                   	push   %cs
+ 9af:	46                   	inc    %esi
+ 9b0:	00 00                	add    %al,(%eax)
  9b2:	00 28                	add    %ch,(%eax)
- 9b4:	01 d0                	add    %edx,%eax
- 9b6:	02 00                	add    (%eax),%al
- 9b8:	00 8e 0e 46 00 00    	add    %cl,0x460e(%esi)
+ 9b4:	01 ae 02 00 00 8e    	add    %ebp,-0x71fffffe(%esi)
+ 9ba:	0e                   	push   %cs
+ 9bb:	46                   	inc    %esi
+ 9bc:	00 00                	add    %al,(%eax)
  9be:	00 2a                	add    %ch,(%edx)
- 9c0:	01 b0 04 00 00 8f    	add    %esi,-0x70fffffc(%eax)
+ 9c0:	01 8e 04 00 00 8f    	add    %ecx,-0x70fffffc(%esi)
  9c6:	0e                   	push   %cs
  9c7:	46                   	inc    %esi
  9c8:	00 00                	add    %al,(%eax)
  9ca:	00 2c 01             	add    %ch,(%ecx,%eax,1)
- 9cd:	14 03                	adc    $0x3,%al
- 9cf:	00 00                	add    %al,(%eax)
- 9d1:	90                   	nop
- 9d2:	0e                   	push   %cs
- 9d3:	46                   	inc    %esi
- 9d4:	00 00                	add    %al,(%eax)
+ 9cd:	f2 02 00             	repnz add (%eax),%al
+ 9d0:	00 90 0e 46 00 00    	add    %dl,0x460e(%eax)
  9d6:	00 2e                	add    %ch,(%esi)
- 9d8:	01 d4                	add    %edx,%esp
- 9da:	04 00                	add    $0x0,%al
- 9dc:	00 91 0e 46 00 00    	add    %dl,0x460e(%ecx)
+ 9d8:	01 b2 04 00 00 91    	add    %esi,-0x6efffffc(%edx)
+ 9de:	0e                   	push   %cs
+ 9df:	46                   	inc    %esi
+ 9e0:	00 00                	add    %al,(%eax)
  9e2:	00 30                	add    %dh,(%eax)
- 9e4:	01 4f 02             	add    %ecx,0x2(%edi)
- 9e7:	00 00                	add    %al,(%eax)
- 9e9:	92                   	xchg   %eax,%edx
+ 9e4:	01 2d 02 00 00 92    	add    %ebp,0x92000002
  9ea:	0e                   	push   %cs
  9eb:	46                   	inc    %esi
  9ec:	00 00                	add    %al,(%eax)
@@ -4079,92 +4089,103 @@ Disassembly of section .debug_info:
  9fb:	75 00                	jne    9fd <PR_BOOTABLE+0x97d>
  9fd:	00 00                	add    %al,(%eax)
  9ff:	0b 00                	or     (%eax),%eax
- a01:	03 64 02 00          	add    0x0(%edx,%eax,1),%esp
- a05:	00 93 03 ca 01 00    	add    %dl,0x1ca03(%ebx)
+ a01:	03 42 02             	add    0x2(%edx),%eax
+ a04:	00 00                	add    %al,(%eax)
+ a06:	93                   	xchg   %eax,%ebx
+ a07:	03 ca                	add    %edx,%ecx
+ a09:	01 00                	add    %eax,(%eax)
  a0b:	00 0b                	add    %cl,(%ebx)
- a0d:	0c 03                	or     $0x3,%al
- a0f:	00 00                	add    %al,(%eax)
- a11:	20 96 11 03 00 00    	and    %dl,0x311(%esi)
- a17:	01 05 03 00 00 97    	add    %eax,0x97000003
+ a0d:	ea 02 00 00 20 96 11 	ljmp   $0x1196,$0x20000002
+ a14:	03 00                	add    (%eax),%eax
+ a16:	00 01                	add    %al,(%ecx)
+ a18:	e3 02                	jecxz  a1c <PR_BOOTABLE+0x99c>
+ a1a:	00 00                	add    %al,(%eax)
+ a1c:	97                   	xchg   %eax,%edi
  a1d:	0e                   	push   %cs
  a1e:	6a 00                	push   $0x0
  a20:	00 00                	add    %al,(%eax)
  a22:	00 01                	add    %al,(%ecx)
- a24:	a2 02 00 00 98       	mov    %al,0x98000002
- a29:	0e                   	push   %cs
- a2a:	6a 00                	push   $0x0
- a2c:	00 00                	add    %al,(%eax)
- a2e:	04 01                	add    $0x1,%al
- a30:	eb 03                	jmp    a35 <PR_BOOTABLE+0x9b5>
- a32:	00 00                	add    %al,(%eax)
- a34:	99                   	cltd
- a35:	0e                   	push   %cs
- a36:	6a 00                	push   $0x0
- a38:	00 00                	add    %al,(%eax)
- a3a:	08 01                	or     %al,(%ecx)
- a3c:	2f                   	das
- a3d:	05 00 00 9a 0e       	add    $0xe9a0000,%eax
+ a24:	80 02 00             	addb   $0x0,(%edx)
+ a27:	00 98 0e 6a 00 00    	add    %bl,0x6a0e(%eax)
+ a2d:	00 04 01             	add    %al,(%ecx,%eax,1)
+ a30:	c9                   	leave
+ a31:	03 00                	add    (%eax),%eax
+ a33:	00 99 0e 6a 00 00    	add    %bl,0x6a0e(%ecx)
+ a39:	00 08                	add    %cl,(%eax)
+ a3b:	01 0d 05 00 00 9a    	add    %ecx,0x9a000005
+ a41:	0e                   	push   %cs
  a42:	6a 00                	push   $0x0
  a44:	00 00                	add    %al,(%eax)
  a46:	0c 01                	or     $0x1,%al
- a48:	a7                   	cmpsl  %es:(%edi),%ds:(%esi)
- a49:	04 00                	add    $0x0,%al
+ a48:	85 04 00             	test   %eax,(%eax,%eax,1)
  a4b:	00 9b 0e 6a 00 00    	add    %bl,0x6a0e(%ebx)
  a51:	00 10                	add    %dl,(%eax)
- a53:	01 9a 02 00 00 9c    	add    %ebx,-0x63fffffe(%edx)
+ a53:	01 78 02             	add    %edi,0x2(%eax)
+ a56:	00 00                	add    %al,(%eax)
+ a58:	9c                   	pushf
  a59:	0e                   	push   %cs
  a5a:	6a 00                	push   $0x0
  a5c:	00 00                	add    %al,(%eax)
  a5e:	14 01                	adc    $0x1,%al
- a60:	01 04 00             	add    %eax,(%eax,%eax,1)
- a63:	00 9d 0e 6a 00 00    	add    %bl,0x6a0e(%ebp)
- a69:	00 18                	add    %bl,(%eax)
- a6b:	01 1d 05 00 00 9e    	add    %ebx,0x9e000005
- a71:	0e                   	push   %cs
- a72:	6a 00                	push   $0x0
- a74:	00 00                	add    %al,(%eax)
- a76:	1c 00                	sbb    $0x0,%al
- a78:	03 0c 03             	add    (%ebx,%eax,1),%ecx
- a7b:	00 00                	add    %al,(%eax)
- a7d:	9f                   	lahf
- a7e:	03 a5 02 00 00 0a    	add    0xa000002(%ebp),%esp
+ a60:	df 03                	filds  (%ebx)
+ a62:	00 00                	add    %al,(%eax)
+ a64:	9d                   	popf
+ a65:	0e                   	push   %cs
+ a66:	6a 00                	push   $0x0
+ a68:	00 00                	add    %al,(%eax)
+ a6a:	18 01                	sbb    %al,(%ecx)
+ a6c:	fb                   	sti
+ a6d:	04 00                	add    $0x0,%al
+ a6f:	00 9e 0e 6a 00 00    	add    %bl,0x6a0e(%esi)
+ a75:	00 1c 00             	add    %bl,(%eax,%eax,1)
+ a78:	03 ea                	add    %edx,%ebp
+ a7a:	02 00                	add    (%eax),%al
+ a7c:	00 9f 03 a5 02 00    	add    %bl,0x2a503(%edi)
+ a82:	00 0a                	add    %cl,(%edx)
  a84:	04 ad                	add    $0xad,%al
  a86:	05 55 03 00 00       	add    $0x355,%eax
- a8b:	01 98 03 00 00 ae    	add    %ebx,-0x51fffffd(%eax)
+ a8b:	01 76 03             	add    %esi,0x3(%esi)
+ a8e:	00 00                	add    %al,(%eax)
+ a90:	ae                   	scas   %es:(%edi),%al
  a91:	11 2d 00 00 00 00    	adc    %ebp,0x0
- a97:	01 8c 03 00 00 af 11 	add    %ecx,0x11af0000(%ebx,%eax,1)
- a9e:	2d 00 00 00 01       	sub    $0x1000000,%eax
- aa3:	01 92 03 00 00 b0    	add    %edx,-0x4ffffffd(%edx)
- aa9:	11 2d 00 00 00 02    	adc    %ebp,0x2000000
- aaf:	01 ff                	add    %edi,%edi
+ a97:	01 6a 03             	add    %ebp,0x3(%edx)
+ a9a:	00 00                	add    %al,(%eax)
+ a9c:	af                   	scas   %es:(%edi),%eax
+ a9d:	11 2d 00 00 00 01    	adc    %ebp,0x1000000
+ aa3:	01 70 03             	add    %esi,0x3(%eax)
+ aa6:	00 00                	add    %al,(%eax)
+ aa8:	b0 11                	mov    $0x11,%al
+ aaa:	2d 00 00 00 02       	sub    $0x2000000,%eax
+ aaf:	01 dd                	add    %ebx,%ebp
  ab1:	02 00                	add    (%eax),%al
  ab3:	00 b1 11 2d 00 00    	add    %dh,0x2d11(%ecx)
  ab9:	00 03                	add    %al,(%ebx)
  abb:	00 0a                	add    %cl,(%edx)
  abd:	10 be 09 8e 03 00    	adc    %bh,0x38e09(%esi)
  ac3:	00 01                	add    %al,(%ecx)
- ac5:	87 04 00             	xchg   %eax,(%eax,%eax,1)
+ ac5:	65 04 00             	gs add $0x0,%al
  ac8:	00 bf 16 6a 00 00    	add    %bh,0x6a16(%edi)
  ace:	00 00                	add    %al,(%eax)
- ad0:	01 f7                	add    %esi,%edi
+ ad0:	01 d5                	add    %edx,%ebp
  ad2:	02 00                	add    (%eax),%al
  ad4:	00 c0                	add    %al,%al
  ad6:	16                   	push   %ss
  ad7:	6a 00                	push   $0x0
  ad9:	00 00                	add    %al,(%eax)
  adb:	04 01                	add    $0x1,%al
- add:	59                   	pop    %ecx
+ add:	37                   	aaa
  ade:	04 00                	add    $0x0,%al
  ae0:	00 c1                	add    %al,%cl
  ae2:	16                   	push   %ss
  ae3:	6a 00                	push   $0x0
  ae5:	00 00                	add    %al,(%eax)
  ae7:	08 01                	or     %al,(%ecx)
- ae9:	e7 04                	out    %eax,$0x4
- aeb:	00 00                	add    %al,(%eax)
- aed:	c2 16 6a             	ret    $0x6a16
- af0:	00 00                	add    %al,(%eax)
- af2:	00 0c 00             	add    %cl,(%eax,%eax,1)
+ ae9:	c5 04 00             	lds    (%eax,%eax,1),%eax
+ aec:	00 c2                	add    %al,%dl
+ aee:	16                   	push   %ss
+ aef:	6a 00                	push   $0x0
+ af1:	00 00                	add    %al,(%eax)
+ af3:	0c 00                	or     $0x0,%al
  af5:	0a 10                	or     (%eax),%dl
  af7:	c4 09                	les    (%ecx),%ecx
  af9:	c7 03 00 00 0f 6e    	movl   $0x6e0f0000,(%ebx)
@@ -4174,20 +4195,19 @@ Disassembly of section .debug_info:
  b04:	6a 00                	push   $0x0
  b06:	00 00                	add    %al,(%eax)
  b08:	00 01                	add    %al,(%ecx)
- b0a:	8a 04 00             	mov    (%eax,%eax,1),%al
- b0d:	00 c6                	add    %al,%dh
+ b0a:	68 04 00 00 c6       	push   $0xc6000004
  b0f:	16                   	push   %ss
  b10:	6a 00                	push   $0x0
  b12:	00 00                	add    %al,(%eax)
  b14:	04 01                	add    $0x1,%al
- b16:	59                   	pop    %ecx
+ b16:	37                   	aaa
  b17:	04 00                	add    $0x0,%al
  b19:	00 c7                	add    %al,%bh
  b1b:	16                   	push   %ss
  b1c:	6a 00                	push   $0x0
  b1e:	00 00                	add    %al,(%eax)
  b20:	08 01                	or     %al,(%ecx)
- b22:	20 03                	and    %al,(%ebx)
+ b22:	fe 02                	incb   (%edx)
  b24:	00 00                	add    %al,(%eax)
  b26:	c8 16 6a 00          	enter  $0x6a16,$0x0
  b2a:	00 00                	add    %al,(%eax)
@@ -4196,159 +4216,152 @@ Disassembly of section .debug_info:
  b2f:	10 02                	adc    %al,(%edx)
  b31:	bd 05 e9 03 00       	mov    $0x3e905,%ebp
  b36:	00 18                	add    %bl,(%eax)
- b38:	f2 02 00             	repnz add (%eax),%al
- b3b:	00 02                	add    %al,(%edx)
- b3d:	c3                   	ret
+ b38:	d0 02                	rolb   $1,(%edx)
+ b3a:	00 00                	add    %al,(%eax)
+ b3c:	02 c3                	add    %bl,%al
  b3e:	0b 55 03             	or     0x3(%ebp),%edx
  b41:	00 00                	add    %al,(%eax)
  b43:	19 65 6c             	sbb    %esp,0x6c(%ebp)
  b46:	66 00 02             	data16 add %al,(%edx)
  b49:	c9                   	leave
  b4a:	0b 8e 03 00 00 00    	or     0x3(%esi),%ecx
- b50:	0b e0                	or     %eax,%esp
- b52:	03 00                	add    (%eax),%eax
- b54:	00 60 a5             	add    %ah,-0x5b(%eax)
+ b50:	0b be 03 00 00 60    	or     0x60000003(%esi),%edi
+ b56:	a5                   	movsl  %ds:(%esi),%es:(%edi)
  b57:	f1                   	int1
  b58:	04 00                	add    $0x0,%al
  b5a:	00 01                	add    %al,(%ecx)
- b5c:	b8 02 00 00 a6       	mov    $0xa6000002,%eax
- b61:	0e                   	push   %cs
- b62:	6a 00                	push   $0x0
- b64:	00 00                	add    %al,(%eax)
- b66:	00 01                	add    %al,(%ecx)
- b68:	b3 03                	mov    $0x3,%bl
- b6a:	00 00                	add    %al,(%eax)
- b6c:	a9 0e 6a 00 00       	test   $0x6a0e,%eax
- b71:	00 04 01             	add    %al,(%ecx,%eax,1)
- b74:	6f                   	outsl  %ds:(%esi),(%dx)
+ b5c:	96                   	xchg   %eax,%esi
+ b5d:	02 00                	add    (%eax),%al
+ b5f:	00 a6 0e 6a 00 00    	add    %ah,0x6a0e(%esi)
+ b65:	00 00                	add    %al,(%eax)
+ b67:	01 91 03 00 00 a9    	add    %edx,-0x56fffffd(%ecx)
+ b6d:	0e                   	push   %cs
+ b6e:	6a 00                	push   $0x0
+ b70:	00 00                	add    %al,(%eax)
+ b72:	04 01                	add    $0x1,%al
+ b74:	4d                   	dec    %ebp
  b75:	04 00                	add    $0x0,%al
  b77:	00 aa 0e 6a 00 00    	add    %ch,0x6a0e(%edx)
  b7d:	00 08                	add    %cl,(%eax)
- b7f:	01 1a                	add    %ebx,(%edx)
- b81:	04 00                	add    $0x0,%al
+ b7f:	01 f8                	add    %edi,%eax
+ b81:	03 00                	add    (%eax),%eax
  b83:	00 b2 07 1c 03 00    	add    %dh,0x31c07(%edx)
  b89:	00 0c 01             	add    %cl,(%ecx,%eax,1)
- b8c:	be 02 00 00 b5       	mov    $0xb5000002,%esi
- b91:	0e                   	push   %cs
- b92:	6a 00                	push   $0x0
- b94:	00 00                	add    %al,(%eax)
- b96:	10 01                	adc    %al,(%ecx)
- b98:	dc 04 00             	faddl  (%eax,%eax,1)
- b9b:	00 b9 0e 6a 00 00    	add    %bh,0x6a0e(%ecx)
- ba1:	00 14 01             	add    %dl,(%ecx,%eax,1)
- ba4:	e8 02 00 00 ba       	call   ba000bab <SMAP_SIG+0x66b2ca5b>
- ba9:	0e                   	push   %cs
- baa:	6a 00                	push   $0x0
- bac:	00 00                	add    %al,(%eax)
- bae:	18 01                	sbb    %al,(%ecx)
- bb0:	c6 03 00             	movb   $0x0,(%ebx)
- bb3:	00 ca                	add    %cl,%dl
- bb5:	07                   	pop    %es
+ b8c:	9c                   	pushf
+ b8d:	02 00                	add    (%eax),%al
+ b8f:	00 b5 0e 6a 00 00    	add    %dh,0x6a0e(%ebp)
+ b95:	00 10                	add    %dl,(%eax)
+ b97:	01 ba 04 00 00 b9    	add    %edi,-0x46fffffc(%edx)
+ b9d:	0e                   	push   %cs
+ b9e:	6a 00                	push   $0x0
+ ba0:	00 00                	add    %al,(%eax)
+ ba2:	14 01                	adc    $0x1,%al
+ ba4:	c6 02 00             	movb   $0x0,(%edx)
+ ba7:	00 ba 0e 6a 00 00    	add    %bh,0x6a0e(%edx)
+ bad:	00 18                	add    %bl,(%eax)
+ baf:	01 a4 03 00 00 ca 07 	add    %esp,0x7ca0000(%ebx,%eax,1)
  bb6:	c7 03 00 00 1c 01    	movl   $0x11c0000,(%ebx)
- bbc:	d4 03                	aam    $0x3
+ bbc:	b2 03                	mov    $0x3,%dl
  bbe:	00 00                	add    %al,(%eax)
  bc0:	cd 0e                	int    $0xe
  bc2:	6a 00                	push   $0x0
  bc4:	00 00                	add    %al,(%eax)
  bc6:	2c 01                	sub    $0x1,%al
- bc8:	5a                   	pop    %edx
- bc9:	02 00                	add    (%eax),%al
- bcb:	00 cf                	add    %cl,%bh
+ bc8:	38 02                	cmp    %al,(%edx)
+ bca:	00 00                	add    %al,(%eax)
+ bcc:	cf                   	iret
  bcd:	0e                   	push   %cs
  bce:	6a 00                	push   $0x0
  bd0:	00 00                	add    %al,(%eax)
  bd2:	30 01                	xor    %al,(%ecx)
- bd4:	99                   	cltd
- bd5:	04 00                	add    $0x0,%al
- bd7:	00 d3                	add    %dl,%bl
- bd9:	0e                   	push   %cs
+ bd4:	77 04                	ja     bda <PR_BOOTABLE+0xb5a>
+ bd6:	00 00                	add    %al,(%eax)
+ bd8:	d3 0e                	rorl   %cl,(%esi)
  bda:	6a 00                	push   $0x0
  bdc:	00 00                	add    %al,(%eax)
  bde:	34 01                	xor    $0x1,%al
- be0:	33 03                	xor    (%ebx),%eax
+ be0:	11 03                	adc    %eax,(%ebx)
  be2:	00 00                	add    %al,(%eax)
  be4:	d4 0e                	aam    $0xe
  be6:	6a 00                	push   $0x0
  be8:	00 00                	add    %al,(%eax)
  bea:	38 01                	cmp    %al,(%ecx)
- bec:	36 04 00             	ss add $0x0,%al
- bef:	00 d7                	add    %dl,%bh
+ bec:	14 04                	adc    $0x4,%al
+ bee:	00 00                	add    %al,(%eax)
+ bf0:	d7                   	xlat   %ds:(%ebx)
  bf1:	0e                   	push   %cs
  bf2:	6a 00                	push   $0x0
  bf4:	00 00                	add    %al,(%eax)
  bf6:	3c 01                	cmp    $0x1,%al
- bf8:	f1                   	int1
+ bf8:	cf                   	iret
  bf9:	04 00                	add    $0x0,%al
  bfb:	00 da                	add    %bl,%dl
  bfd:	0e                   	push   %cs
  bfe:	6a 00                	push   $0x0
  c00:	00 00                	add    %al,(%eax)
  c02:	40                   	inc    %eax
- c03:	01 25 05 00 00 dd    	add    %esp,0xdd000005
- c09:	0e                   	push   %cs
+ c03:	01 03                	add    %eax,(%ebx)
+ c05:	05 00 00 dd 0e       	add    $0xedd0000,%eax
  c0a:	6a 00                	push   $0x0
  c0c:	00 00                	add    %al,(%eax)
  c0e:	44                   	inc    %esp
- c0f:	01 f0                	add    %esi,%eax
+ c0f:	01 ce                	add    %ecx,%esi
  c11:	03 00                	add    (%eax),%eax
  c13:	00 e0                	add    %ah,%al
  c15:	0e                   	push   %cs
  c16:	6a 00                	push   $0x0
  c18:	00 00                	add    %al,(%eax)
  c1a:	48                   	dec    %eax
- c1b:	01 79 04             	add    %edi,0x4(%ecx)
+ c1b:	01 57 04             	add    %edx,0x4(%edi)
  c1e:	00 00                	add    %al,(%eax)
  c20:	e1 0e                	loope  c30 <PR_BOOTABLE+0xbb0>
  c22:	6a 00                	push   $0x0
  c24:	00 00                	add    %al,(%eax)
  c26:	4c                   	dec    %esp
- c27:	01 5e 04             	add    %ebx,0x4(%esi)
+ c27:	01 3c 04             	add    %edi,(%esp,%eax,1)
  c2a:	00 00                	add    %al,(%eax)
  c2c:	e2 0e                	loop   c3c <PR_BOOTABLE+0xbbc>
  c2e:	6a 00                	push   $0x0
  c30:	00 00                	add    %al,(%eax)
  c32:	50                   	push   %eax
- c33:	01 02                	add    %eax,(%edx)
- c35:	05 00 00 e3 0e       	add    $0xee30000,%eax
+ c33:	01 e0                	add    %esp,%eax
+ c35:	04 00                	add    $0x0,%al
+ c37:	00 e3                	add    %ah,%bl
+ c39:	0e                   	push   %cs
  c3a:	6a 00                	push   $0x0
  c3c:	00 00                	add    %al,(%eax)
  c3e:	54                   	push   %esp
- c3f:	01 6b 02             	add    %ebp,0x2(%ebx)
+ c3f:	01 49 02             	add    %ecx,0x2(%ecx)
  c42:	00 00                	add    %al,(%eax)
  c44:	e4 0e                	in     $0xe,%al
  c46:	6a 00                	push   $0x0
  c48:	00 00                	add    %al,(%eax)
  c4a:	58                   	pop    %eax
- c4b:	01 c2                	add    %eax,%edx
- c4d:	04 00                	add    $0x0,%al
- c4f:	00 e5                	add    %ah,%ch
+ c4b:	01 a0 04 00 00 e5    	add    %esp,-0x1afffffc(%eax)
  c51:	0e                   	push   %cs
  c52:	6a 00                	push   $0x0
  c54:	00 00                	add    %al,(%eax)
  c56:	5c                   	pop    %esp
  c57:	00 03                	add    %al,(%ebx)
- c59:	5e                   	pop    %esi
- c5a:	03 00                	add    (%eax),%eax
- c5c:	00 e6                	add    %ah,%dh
- c5e:	03 e9                	add    %ecx,%ebp
- c60:	03 00                	add    (%eax),%eax
- c62:	00 1a                	add    %bl,(%edx)
- c64:	e0 03                	loopne c69 <PR_BOOTABLE+0xbe9>
- c66:	00 00                	add    %al,(%eax)
- c68:	01 08                	add    %ecx,(%eax)
- c6a:	0e                   	push   %cs
+ c59:	3c 03                	cmp    $0x3,%al
+ c5b:	00 00                	add    %al,(%eax)
+ c5d:	e6 03                	out    %al,$0x3
+ c5f:	e9 03 00 00 1a       	jmp    1a000c67 <_end+0x19ff793b>
+ c64:	be 03 00 00 01       	mov    $0x1000003,%esi
+ c69:	08 0e                	or     %cl,(%esi)
  c6b:	f1                   	int1
  c6c:	04 00                	add    $0x0,%al
  c6e:	00 05 03 a0 92 00    	add    %al,0x92a003
  c74:	00 07                	add    %al,(%edi)
- c76:	a2 00 00 00 02       	mov    %al,0x2000000
+ c76:	80 00 00             	addb   $0x0,(%eax)
+ c79:	00 02                	add    %al,(%edx)
  c7b:	4a                   	dec    %edx
  c7c:	06                   	push   %es
  c7d:	20 05 00 00 04 58    	and    %al,0x58040000
  c83:	00 00                	add    %al,(%eax)
  c85:	00 00                	add    %al,(%eax)
  c87:	07                   	pop    %es
- c88:	d2 00                	rolb   %cl,(%eax)
+ c88:	b0 00                	mov    $0x0,%al
  c8a:	00 00                	add    %al,(%eax)
  c8c:	02 70 06             	add    0x6(%eax),%dh
  c8f:	41                   	inc    %ecx
@@ -4362,9 +4375,8 @@ Disassembly of section .debug_info:
  ca4:	00 00                	add    %al,(%eax)
  ca6:	00 00                	add    %al,(%eax)
  ca8:	07                   	pop    %es
- ca9:	dc 02                	faddl  (%edx)
- cab:	00 00                	add    %al,(%eax)
- cad:	01 06                	add    %eax,(%esi)
+ ca9:	ba 02 00 00 01       	mov    $0x1000002,%edx
+ cae:	06                   	push   %es
  caf:	0d 58 05 00 00       	or     $0x558,%eax
  cb4:	04 6a                	add    $0x6a,%al
  cb6:	00 00                	add    %al,(%eax)
@@ -4373,25 +4385,24 @@ Disassembly of section .debug_info:
  cc0:	f1                   	int1
  cc1:	04 00                	add    $0x0,%al
  cc3:	00 07                	add    %al,(%edi)
- cc5:	9c                   	pushf
- cc6:	00 00                	add    %al,(%eax)
- cc8:	00 02                	add    %al,(%edx)
- cca:	4c                   	dec    %esp
- ccb:	06                   	push   %es
- ccc:	6f                   	outsl  %ds:(%esi),(%dx)
+ cc5:	7a 00                	jp     cc7 <PR_BOOTABLE+0xc47>
+ cc7:	00 00                	add    %al,(%eax)
+ cc9:	02 4c 06 6f          	add    0x6f(%esi,%eax,1),%cl
  ccd:	05 00 00 04 6f       	add    $0x6f040000,%eax
  cd2:	05 00 00 00 09       	add    $0x9000000,%eax
  cd7:	74 05                	je     cde <PR_BOOTABLE+0xc5e>
  cd9:	00 00                	add    %al,(%eax)
- cdb:	05 01 06 ec 00       	add    $0xec0601,%eax
+ cdb:	05 01 06 ca 00       	add    $0xca0601,%eax
  ce0:	00 00                	add    %al,(%eax)
  ce2:	07                   	pop    %es
- ce3:	78 00                	js     ce5 <PR_BOOTABLE+0xc65>
- ce5:	00 00                	add    %al,(%eax)
- ce7:	02 49 06             	add    0x6(%ecx),%cl
+ ce3:	56                   	push   %esi
+ ce4:	00 00                	add    %al,(%eax)
+ ce6:	00 02                	add    %al,(%edx)
+ ce8:	49                   	dec    %ecx
+ ce9:	06                   	push   %es
  cea:	8d 05 00 00 04 6f    	lea    0x6f040000,%eax
  cf0:	05 00 00 00 07       	add    $0x7000000,%eax
- cf5:	90                   	nop
+ cf5:	6e                   	outsb  %ds:(%esi),(%dx)
  cf6:	00 00                	add    %al,(%eax)
  cf8:	00 02                	add    %al,(%edx)
  cfa:	4b                   	dec    %ebx
@@ -4400,8 +4411,8 @@ Disassembly of section .debug_info:
  cfd:	05 00 00 04 63       	add    $0x63040000,%eax
  d02:	00 00                	add    %al,(%eax)
  d04:	00 00                	add    %al,(%eax)
- d06:	10 09                	adc    %cl,(%ecx)
- d08:	04 00                	add    $0x0,%al
+ d06:	10 e7                	adc    %ah,%bh
+ d08:	03 00                	add    (%eax),%eax
  d0a:	00 41 0f             	add    %al,0xf(%ecx)
  d0d:	58                   	pop    %eax
  d0e:	05 00 00 ec 8d       	add    $0x8dec0000,%eax
@@ -4411,7 +4422,7 @@ Disassembly of section .debug_info:
  d18:	00 01                	add    %al,(%ecx)
  d1a:	9c                   	pushf
  d1b:	fc                   	cld
- d1c:	05 00 00 11 ae       	add    $0xae110000,%eax
+ d1c:	05 00 00 11 8c       	add    $0x8c110000,%eax
  d21:	03 00                	add    (%eax),%eax
  d23:	00 41 27             	add    %al,0x27(%ecx)
  d26:	fc                   	cld
@@ -4424,10 +4435,8 @@ Disassembly of section .debug_info:
  d3a:	e3 03                	jecxz  d3f <PR_BOOTABLE+0xcbf>
  d3c:	00 00                	add    %al,(%eax)
  d3e:	0e                   	push   %cs
- d3f:	14 05                	adc    $0x5,%al
- d41:	00 00                	add    %al,(%eax)
- d43:	44                   	inc    %esp
- d44:	6a 00                	push   $0x0
+ d3f:	f2 04 00             	repnz add $0x0,%al
+ d42:	00 44 6a 00          	add    %al,0x0(%edx,%ebp,2)
  d46:	00 00                	add    %al,(%eax)
  d48:	48                   	dec    %eax
  d49:	04 00                	add    $0x0,%al
@@ -4439,19 +4448,19 @@ Disassembly of section .debug_info:
  d59:	02 15 8e 00 00 0e    	add    0xe00008e,%dl
  d5f:	05 00 00 00 09       	add    $0x9000000,%eax
  d64:	bf 01 00 00 10       	mov    $0x10000001,%edi
- d69:	8e 02                	mov    (%edx),%es
- d6b:	00 00                	add    %al,(%eax)
- d6d:	2b 0a                	sub    (%edx),%ecx
- d6f:	6a 00                	push   $0x0
+ d69:	6c                   	insb   (%dx),%es:(%edi)
+ d6a:	02 00                	add    (%eax),%al
+ d6c:	00 2b                	add    %ch,(%ebx)
+ d6e:	0a 6a 00             	or     0x0(%edx),%ch
  d71:	00 00                	add    %al,(%eax)
  d73:	73 8d                	jae    d02 <PR_BOOTABLE+0xc82>
  d75:	00 00                	add    %al,(%eax)
  d77:	79 00                	jns    d79 <PR_BOOTABLE+0xcf9>
  d79:	00 00                	add    %al,(%eax)
  d7b:	01 9c 69 06 00 00 11 	add    %ebx,0x11000006(%ecx,%ebp,2)
- d82:	26 04 00             	es add $0x0,%al
- d85:	00 2b                	add    %ch,(%ebx)
- d87:	1f                   	pop    %ds
+ d82:	04 04                	add    $0x4,%al
+ d84:	00 00                	add    %al,(%eax)
+ d86:	2b 1f                	sub    (%edi),%ebx
  d88:	6a 00                	push   $0x0
  d8a:	00 00                	add    %al,(%eax)
  d8c:	02 91 00 0c 70 68    	add    0x68700c00(%ecx),%dl
@@ -4477,7 +4486,7 @@ Disassembly of section .debug_info:
  dcc:	05 00 00 00 09       	add    $0x9000000,%eax
  dd1:	11 03                	adc    %eax,(%ebx)
  dd3:	00 00                	add    %al,(%eax)
- dd5:	1b 78 03             	sbb    0x3(%eax),%edi
+ dd5:	1b 56 03             	sbb    0x3(%esi),%edx
  dd8:	00 00                	add    %al,(%eax)
  dda:	01 0a                	add    %ecx,(%edx)
  ddc:	06                   	push   %es
@@ -4500,7 +4509,7 @@ Disassembly of section .debug_info:
  e02:	25 43 07 00 00       	and    $0x743,%eax
  e07:	a2 04 00 00 9e       	mov    %al,0x9e000004
  e0c:	04 00                	add    $0x0,%al
- e0e:	00 1c ae             	add    %bl,(%esi,%ebp,4)
+ e0e:	00 1c 8c             	add    %bl,(%esp,%ecx,4)
  e11:	03 00                	add    (%eax),%eax
  e13:	00 01                	add    %al,(%ecx)
  e15:	0a 37                	or     (%edi),%dh
@@ -4518,7 +4527,8 @@ Disassembly of section .debug_info:
  e2f:	00 c8                	add    %cl,%al
  e31:	04 00                	add    $0x0,%al
  e33:	00 0e                	add    %cl,(%esi)
- e35:	6b 03 00             	imul   $0x0,(%ebx),%eax
+ e35:	49                   	dec    %ecx
+ e36:	03 00                	add    (%eax),%eax
  e38:	00 11                	add    %dl,(%ecx)
  e3a:	6a 00                	push   $0x0
  e3c:	00 00                	add    %al,(%eax)
@@ -4526,9 +4536,9 @@ Disassembly of section .debug_info:
  e40:	00 00                	add    %al,(%eax)
  e42:	dc 04 00             	faddl  (%eax,%eax,1)
  e45:	00 0e                	add    %cl,(%esi)
- e47:	7f 02                	jg     e4b <PR_BOOTABLE+0xdcb>
- e49:	00 00                	add    %al,(%eax)
- e4b:	1f                   	pop    %ds
+ e47:	5d                   	pop    %ebp
+ e48:	02 00                	add    (%eax),%al
+ e4a:	00 1f                	add    %bl,(%edi)
  e4c:	6a 00                	push   $0x0
  e4e:	00 00                	add    %al,(%eax)
  e50:	fe 04 00             	incb   (%eax,%eax,1)
@@ -4572,12 +4582,11 @@ Disassembly of section .debug_info:
  ec1:	d6                   	salc
  ec2:	8e 00                	mov    (%eax),%es
  ec4:	00 10                	add    %dl,(%eax)
- ec6:	42                   	inc    %edx
- ec7:	05 00 00 13 00       	add    $0x130000,%eax
+ ec6:	20 05 00 00 13 00    	and    %al,0x130000
  ecc:	00 00                	add    %al,(%eax)
- ece:	5c                   	pop    %esp
- ecf:	00 00                	add    %al,(%eax)
- ed1:	00 01                	add    %al,(%ecx)
+ ece:	3a 00                	cmp    (%eax),%al
+ ed0:	00 00                	add    %al,(%eax)
+ ed2:	01                   	.byte 0x1
  ed3:	80                   	.byte 0x80
 
 Disassembly of section .debug_abbrev:
@@ -5110,17 +5119,18 @@ Disassembly of section .debug_line:
   20:	1f                   	pop    %ds
   21:	02 00                	add    (%eax),%al
   23:	00 00                	add    %al,(%eax)
-  25:	00 49 00             	add    %cl,0x0(%ecx)
-  28:	00 00                	add    %al,(%eax)
-  2a:	02 01                	add    (%ecx),%al
-  2c:	1f                   	pop    %ds
+  25:	00 27                	add    %ah,(%edi)
+  27:	00 00                	add    %al,(%eax)
+  29:	00 02                	add    %al,(%edx)
+  2b:	01 1f                	add    %ebx,(%edi)
   2d:	02 0f                	add    (%edi),%cl
-  2f:	02 54 00 00          	add    0x0(%eax,%eax,1),%dl
+  2f:	02 32                	add    (%edx),%dh
+  31:	00 00                	add    %al,(%eax)
   33:	00 01                	add    %al,(%ecx)
-  35:	54                   	push   %esp
-  36:	00 00                	add    %al,(%eax)
-  38:	00 01                	add    %al,(%ecx)
-  3a:	00 05 02 00 7e 00    	add    %al,0x7e0002
+  35:	32 00                	xor    (%eax),%al
+  37:	00 00                	add    %al,(%eax)
+  39:	01 00                	add    %eax,(%eax)
+  3b:	05 02 00 7e 00       	add    $0x7e0002,%eax
   40:	00 03                	add    %al,(%ebx)
   42:	29 01                	sub    %eax,(%ecx)
   44:	21 24 2f             	and    %esp,(%edi,%ebp,1)
@@ -5175,16 +5185,16 @@ Disassembly of section .debug_line:
   a7:	1f                   	pop    %ds
   a8:	02 00                	add    (%eax),%al
   aa:	00 00                	add    %al,(%eax)
-  ac:	00 49 00             	add    %cl,0x0(%ecx)
-  af:	00 00                	add    %al,(%eax)
-  b1:	02 01                	add    (%ecx),%al
-  b3:	1f                   	pop    %ds
+  ac:	00 27                	add    %ah,(%edi)
+  ae:	00 00                	add    %al,(%eax)
+  b0:	00 02                	add    %al,(%edx)
+  b2:	01 1f                	add    %ebx,(%edi)
   b4:	02 0f                	add    (%edi),%cl
-  b6:	03 67 00             	add    0x0(%edi),%esp
+  b6:	03 45 00             	add    0x0(%ebp),%eax
   b9:	00 00                	add    %al,(%eax)
-  bb:	01 67 00             	add    %esp,0x0(%edi)
+  bb:	01 45 00             	add    %eax,0x0(%ebp)
   be:	00 00                	add    %al,(%eax)
-  c0:	01 72 00             	add    %esi,0x0(%edx)
+  c0:	01 50 00             	add    %edx,0x0(%eax)
   c3:	00 00                	add    %al,(%eax)
   c5:	01 05 01 00 05 02    	add    %eax,0x2050001
   cb:	26 8b 00             	mov    %es:(%eax),%eax
@@ -5483,15 +5493,16 @@ Disassembly of section .debug_line:
  498:	1f                   	pop    %ds
  499:	02 00                	add    (%eax),%al
  49b:	00 00                	add    %al,(%eax)
- 49d:	00 49 00             	add    %cl,0x0(%ecx)
- 4a0:	00 00                	add    %al,(%eax)
- 4a2:	02 01                	add    (%ecx),%al
- 4a4:	1f                   	pop    %ds
+ 49d:	00 27                	add    %ah,(%edi)
+ 49f:	00 00                	add    %al,(%eax)
+ 4a1:	00 02                	add    %al,(%edx)
+ 4a3:	01 1f                	add    %ebx,(%edi)
  4a5:	02 0f                	add    (%edi),%cl
- 4a7:	03 88 00 00 00 01    	add    0x1000000(%eax),%ecx
- 4ad:	88 00                	mov    %al,(%eax)
+ 4a7:	03 66 00             	add    0x0(%esi),%esp
+ 4aa:	00 00                	add    %al,(%eax)
+ 4ac:	01 66 00             	add    %esp,0x0(%esi)
  4af:	00 00                	add    %al,(%eax)
- 4b1:	01 72 00             	add    %esi,0x0(%edx)
+ 4b1:	01 50 00             	add    %edx,0x0(%eax)
  4b4:	00 00                	add    %al,(%eax)
  4b6:	01 05 01 00 05 02    	add    %eax,0x2050001
  4bc:	73 8d                	jae    44b <PR_BOOTABLE+0x3cb>
@@ -5624,15 +5635,17 @@ Disassembly of section .debug_line:
  639:	1f                   	pop    %ds
  63a:	02 00                	add    (%eax),%al
  63c:	00 00                	add    %al,(%eax)
- 63e:	00 49 00             	add    %cl,0x0(%ecx)
- 641:	00 00                	add    %al,(%eax)
- 643:	02 01                	add    (%ecx),%al
- 645:	1f                   	pop    %ds
+ 63e:	00 27                	add    %ah,(%edi)
+ 640:	00 00                	add    %al,(%eax)
+ 642:	00 02                	add    %al,(%edx)
+ 644:	01 1f                	add    %ebx,(%edi)
  646:	02 0f                	add    (%edi),%cl
- 648:	02 94 00 00 00 01 94 	add    -0x6bff0000(%eax,%eax,1),%dl
- 64f:	00 00                	add    %al,(%eax)
- 651:	00 01                	add    %al,(%ecx)
- 653:	00 05 02 d6 8e 00    	add    %al,0x8ed602
+ 648:	02 72 00             	add    0x0(%edx),%dh
+ 64b:	00 00                	add    %al,(%eax)
+ 64d:	01 72 00             	add    %esi,0x0(%edx)
+ 650:	00 00                	add    %al,(%eax)
+ 652:	01 00                	add    %eax,(%eax)
+ 654:	05 02 d6 8e 00       	add    $0x8ed602,%eax
  659:	00 17                	add    %dl,(%edi)
  65b:	21 59 4b             	and    %ebx,0x4b(%ecx)
  65e:	4b                   	dec    %ebx
@@ -5663,542 +5676,525 @@ Disassembly of section .debug_str:
   24:	65 6e                	outsb  %gs:(%esi),(%dx)
   26:	74 73                	je     9b <PR_BOOTABLE+0x1b>
   28:	2f                   	das
-  29:	53                   	push   %ebx
-  2a:	74 75                	je     a1 <PR_BOOTABLE+0x21>
-  2c:	64 79 2d             	fs jns 5c <PROT_MODE_DSEG+0x4c>
-  2f:	4d                   	dec    %ebp
-  30:	61                   	popa
-  31:	74 65                	je     98 <PR_BOOTABLE+0x18>
-  33:	72 69                	jb     9e <PR_BOOTABLE+0x1e>
-  35:	61                   	popa
-  36:	6c                   	insb   (%dx),%es:(%edi)
-  37:	73 2f                	jae    68 <PROT_MODE_DSEG+0x58>
-  39:	33 2d 31 2f 4f 70    	xor    0x704f2f31,%ebp
-  3f:	65 72 61             	gs jb  a3 <PR_BOOTABLE+0x23>
-  42:	74 69                	je     ad <PR_BOOTABLE+0x2d>
-  44:	6e                   	outsb  %ds:(%esi),(%dx)
-  45:	67 20 53 79          	and    %dl,0x79(%bp,%di)
-  49:	73 74                	jae    bf <PR_BOOTABLE+0x3f>
-  4b:	65 6d                	gs insl (%dx),%es:(%edi)
-  4d:	2f                   	das
-  4e:	4c                   	dec    %esp
-  4f:	61                   	popa
-  50:	62 2f                	bound  %ebp,(%edi)
-  52:	6d                   	insl   (%dx),%es:(%edi)
-  53:	63 65 72             	arpl   %esp,0x72(%ebp)
-  56:	74 69                	je     c1 <PR_BOOTABLE+0x41>
-  58:	6b 6f 73 00          	imul   $0x0,0x73(%edi),%ebp
-  5c:	47                   	inc    %edi
-  5d:	4e                   	dec    %esi
-  5e:	55                   	push   %ebp
-  5f:	20 41 53             	and    %al,0x53(%ecx)
-  62:	20 32                	and    %dh,(%edx)
-  64:	2e 34 37             	cs xor $0x37,%al
-  67:	00 65 6e             	add    %ah,0x6e(%ebp)
-  6a:	64 5f                	fs pop %edi
-  6c:	76 61                	jbe    cf <PR_BOOTABLE+0x4f>
-  6e:	00 77 61             	add    %dh,0x61(%edi)
-  71:	69 74 64 69 73 6b 00 	imul   $0x70006b73,0x69(%esp,%eiz,2),%esi
-  78:	70 
-  79:	75 74                	jne    ef <PR_BOOTABLE+0x6f>
-  7b:	6c                   	insb   (%dx),%es:(%edi)
-  7c:	69 6e 65 00 73 68 6f 	imul   $0x6f687300,0x65(%esi),%ebp
-  83:	72 74                	jb     f9 <PR_BOOTABLE+0x79>
-  85:	20 69 6e             	and    %ch,0x6e(%ecx)
-  88:	74 00                	je     8a <PR_BOOTABLE+0xa>
-  8a:	63 6f 6c             	arpl   %ebp,0x6c(%edi)
-  8d:	6f                   	outsl  %ds:(%esi),(%dx)
-  8e:	72 00                	jb     90 <PR_BOOTABLE+0x10>
-  90:	72 6f                	jb     101 <PR_BOOTABLE+0x81>
-  92:	6c                   	insb   (%dx),%es:(%edi)
-  93:	6c                   	insb   (%dx),%es:(%edi)
-  94:	00 73 74             	add    %dh,0x74(%ebx)
-  97:	72 69                	jb     102 <PR_BOOTABLE+0x82>
-  99:	6e                   	outsb  %ds:(%esi),(%dx)
-  9a:	67 00 70 61          	add    %dh,0x61(%bx,%si)
-  9e:	6e                   	outsb  %ds:(%esi),(%dx)
-  9f:	69 63 00 70 75 74 69 	imul   $0x69747570,0x0(%ebx),%esp
-  a6:	00 72 65             	add    %dh,0x65(%edx)
-  a9:	61                   	popa
-  aa:	64 73 65             	fs jae 112 <PR_BOOTABLE+0x92>
-  ad:	63 74 6f 72          	arpl   %esi,0x72(%edi,%ebp,2)
-  b1:	00 75 69             	add    %dh,0x69(%ebp)
-  b4:	6e                   	outsb  %ds:(%esi),(%dx)
-  b5:	74 38                	je     ef <PR_BOOTABLE+0x6f>
-  b7:	5f                   	pop    %edi
-  b8:	74 00                	je     ba <PR_BOOTABLE+0x3a>
-  ba:	6f                   	outsl  %ds:(%esi),(%dx)
-  bb:	75 74                	jne    131 <PR_BOOTABLE+0xb1>
-  bd:	62 00                	bound  %eax,(%eax)
-  bf:	69 6e 73 6c 00 6c 6f 	imul   $0x6f6c006c,0x73(%esi),%ebp
-  c6:	6e                   	outsb  %ds:(%esi),(%dx)
-  c7:	67 20 6c 6f          	and    %ch,0x6f(%si)
-  cb:	6e                   	outsb  %ds:(%esi),(%dx)
-  cc:	67 20 69 6e          	and    %ch,0x6e(%bx,%di)
-  d0:	74 00                	je     d2 <PR_BOOTABLE+0x52>
-  d2:	72 65                	jb     139 <PR_BOOTABLE+0xb9>
-  d4:	61                   	popa
-  d5:	64 73 65             	fs jae 13d <PR_BOOTABLE+0xbd>
-  d8:	63 74 69 6f          	arpl   %esi,0x6f(%ecx,%ebp,2)
-  dc:	6e                   	outsb  %ds:(%esi),(%dx)
-  dd:	00 69 74             	add    %ch,0x74(%ecx)
-  e0:	6f                   	outsl  %ds:(%esi),(%dx)
-  e1:	61                   	popa
-  e2:	00 75 6e             	add    %dh,0x6e(%ebp)
+  29:	4f                   	dec    %edi
+  2a:	53                   	push   %ebx
+  2b:	20 4c 61 62          	and    %cl,0x62(%ecx,%eiz,2)
+  2f:	2f                   	das
+  30:	6d                   	insl   (%dx),%es:(%edi)
+  31:	63 65 72             	arpl   %esp,0x72(%ebp)
+  34:	74 69                	je     9f <PR_BOOTABLE+0x1f>
+  36:	6b 6f 73 00          	imul   $0x0,0x73(%edi),%ebp
+  3a:	47                   	inc    %edi
+  3b:	4e                   	dec    %esi
+  3c:	55                   	push   %ebp
+  3d:	20 41 53             	and    %al,0x53(%ecx)
+  40:	20 32                	and    %dh,(%edx)
+  42:	2e 34 37             	cs xor $0x37,%al
+  45:	00 65 6e             	add    %ah,0x6e(%ebp)
+  48:	64 5f                	fs pop %edi
+  4a:	76 61                	jbe    ad <PR_BOOTABLE+0x2d>
+  4c:	00 77 61             	add    %dh,0x61(%edi)
+  4f:	69 74 64 69 73 6b 00 	imul   $0x70006b73,0x69(%esp,%eiz,2),%esi
+  56:	70 
+  57:	75 74                	jne    cd <PR_BOOTABLE+0x4d>
+  59:	6c                   	insb   (%dx),%es:(%edi)
+  5a:	69 6e 65 00 73 68 6f 	imul   $0x6f687300,0x65(%esi),%ebp
+  61:	72 74                	jb     d7 <PR_BOOTABLE+0x57>
+  63:	20 69 6e             	and    %ch,0x6e(%ecx)
+  66:	74 00                	je     68 <PROT_MODE_DSEG+0x58>
+  68:	63 6f 6c             	arpl   %ebp,0x6c(%edi)
+  6b:	6f                   	outsl  %ds:(%esi),(%dx)
+  6c:	72 00                	jb     6e <PROT_MODE_DSEG+0x5e>
+  6e:	72 6f                	jb     df <PR_BOOTABLE+0x5f>
+  70:	6c                   	insb   (%dx),%es:(%edi)
+  71:	6c                   	insb   (%dx),%es:(%edi)
+  72:	00 73 74             	add    %dh,0x74(%ebx)
+  75:	72 69                	jb     e0 <PR_BOOTABLE+0x60>
+  77:	6e                   	outsb  %ds:(%esi),(%dx)
+  78:	67 00 70 61          	add    %dh,0x61(%bx,%si)
+  7c:	6e                   	outsb  %ds:(%esi),(%dx)
+  7d:	69 63 00 70 75 74 69 	imul   $0x69747570,0x0(%ebx),%esp
+  84:	00 72 65             	add    %dh,0x65(%edx)
+  87:	61                   	popa
+  88:	64 73 65             	fs jae f0 <PR_BOOTABLE+0x70>
+  8b:	63 74 6f 72          	arpl   %esi,0x72(%edi,%ebp,2)
+  8f:	00 75 69             	add    %dh,0x69(%ebp)
+  92:	6e                   	outsb  %ds:(%esi),(%dx)
+  93:	74 38                	je     cd <PR_BOOTABLE+0x4d>
+  95:	5f                   	pop    %edi
+  96:	74 00                	je     98 <PR_BOOTABLE+0x18>
+  98:	6f                   	outsl  %ds:(%esi),(%dx)
+  99:	75 74                	jne    10f <PR_BOOTABLE+0x8f>
+  9b:	62 00                	bound  %eax,(%eax)
+  9d:	69 6e 73 6c 00 6c 6f 	imul   $0x6f6c006c,0x73(%esi),%ebp
+  a4:	6e                   	outsb  %ds:(%esi),(%dx)
+  a5:	67 20 6c 6f          	and    %ch,0x6f(%si)
+  a9:	6e                   	outsb  %ds:(%esi),(%dx)
+  aa:	67 20 69 6e          	and    %ch,0x6e(%bx,%di)
+  ae:	74 00                	je     b0 <PR_BOOTABLE+0x30>
+  b0:	72 65                	jb     117 <PR_BOOTABLE+0x97>
+  b2:	61                   	popa
+  b3:	64 73 65             	fs jae 11b <PR_BOOTABLE+0x9b>
+  b6:	63 74 69 6f          	arpl   %esi,0x6f(%ecx,%ebp,2)
+  ba:	6e                   	outsb  %ds:(%esi),(%dx)
+  bb:	00 69 74             	add    %ch,0x74(%ecx)
+  be:	6f                   	outsl  %ds:(%esi),(%dx)
+  bf:	61                   	popa
+  c0:	00 75 6e             	add    %dh,0x6e(%ebp)
+  c3:	73 69                	jae    12e <PR_BOOTABLE+0xae>
+  c5:	67 6e                	outsb  %ds:(%si),(%dx)
+  c7:	65 64 20 63 68       	gs and %ah,%fs:0x68(%ebx)
+  cc:	61                   	popa
+  cd:	72 00                	jb     cf <PR_BOOTABLE+0x4f>
+  cf:	69 74 6f 68 00 70 75 	imul   $0x74757000,0x68(%edi,%ebp,2),%esi
+  d6:	74 
+  d7:	63 00                	arpl   %eax,(%eax)
+  d9:	6c                   	insb   (%dx),%es:(%edi)
+  da:	6f                   	outsl  %ds:(%esi),(%dx)
+  db:	6e                   	outsb  %ds:(%esi),(%dx)
+  dc:	67 20 6c 6f          	and    %ch,0x6f(%si)
+  e0:	6e                   	outsb  %ds:(%esi),(%dx)
+  e1:	67 20 75 6e          	and    %dh,0x6e(%di)
   e5:	73 69                	jae    150 <PR_BOOTABLE+0xd0>
   e7:	67 6e                	outsb  %ds:(%si),(%dx)
-  e9:	65 64 20 63 68       	gs and %ah,%fs:0x68(%ebx)
-  ee:	61                   	popa
-  ef:	72 00                	jb     f1 <PR_BOOTABLE+0x71>
-  f1:	69 74 6f 68 00 70 75 	imul   $0x74757000,0x68(%edi,%ebp,2),%esi
-  f8:	74 
-  f9:	63 00                	arpl   %eax,(%eax)
-  fb:	6c                   	insb   (%dx),%es:(%edi)
-  fc:	6f                   	outsl  %ds:(%esi),(%dx)
-  fd:	6e                   	outsb  %ds:(%esi),(%dx)
-  fe:	67 20 6c 6f          	and    %ch,0x6f(%si)
- 102:	6e                   	outsb  %ds:(%esi),(%dx)
- 103:	67 20 75 6e          	and    %dh,0x6e(%di)
- 107:	73 69                	jae    172 <PR_BOOTABLE+0xf2>
- 109:	67 6e                	outsb  %ds:(%si),(%dx)
- 10b:	65 64 20 69 6e       	gs and %ch,%fs:0x6e(%ecx)
- 110:	74 00                	je     112 <PR_BOOTABLE+0x92>
- 112:	75 69                	jne    17d <PR_BOOTABLE+0xfd>
- 114:	6e                   	outsb  %ds:(%esi),(%dx)
- 115:	74 33                	je     14a <PR_BOOTABLE+0xca>
- 117:	32 5f 74             	xor    0x74(%edi),%bl
- 11a:	00 69 74             	add    %ch,0x74(%ecx)
- 11d:	6f                   	outsl  %ds:(%esi),(%dx)
- 11e:	78 00                	js     120 <PR_BOOTABLE+0xa0>
- 120:	70 75                	jo     197 <PR_BOOTABLE+0x117>
- 122:	74 73                	je     197 <PR_BOOTABLE+0x117>
- 124:	00 73 68             	add    %dh,0x68(%ebx)
- 127:	6f                   	outsl  %ds:(%esi),(%dx)
- 128:	72 74                	jb     19e <PR_BOOTABLE+0x11e>
- 12a:	20 75 6e             	and    %dh,0x6e(%ebp)
- 12d:	73 69                	jae    198 <PR_BOOTABLE+0x118>
- 12f:	67 6e                	outsb  %ds:(%si),(%dx)
- 131:	65 64 20 69 6e       	gs and %ch,%fs:0x6e(%ecx)
- 136:	74 00                	je     138 <PR_BOOTABLE+0xb8>
- 138:	73 74                	jae    1ae <PR_BOOTABLE+0x12e>
- 13a:	72 6c                	jb     1a8 <PR_BOOTABLE+0x128>
- 13c:	65 6e                	outsb  %gs:(%esi),(%dx)
- 13e:	00 47 4e             	add    %al,0x4e(%edi)
- 141:	55                   	push   %ebp
- 142:	20 43 31             	and    %al,0x31(%ebx)
- 145:	31 20                	xor    %esp,(%eax)
- 147:	31 36                	xor    %esi,(%esi)
- 149:	2e 32 2e             	xor    %cs:(%esi),%ch
- 14c:	31 20                	xor    %esp,(%eax)
- 14e:	32 30                	xor    (%eax),%dh
- 150:	32 36                	xor    (%esi),%dh
- 152:	30 38                	xor    %bh,(%eax)
- 154:	31 30                	xor    %esi,(%eax)
- 156:	20 2d 6d 61 72 63    	and    %ch,0x6372616d
- 15c:	68 3d 69 36 38       	push   $0x3836693d
- 161:	36 20 2d 6d 70 72 65 	and    %ch,%ss:0x6572706d
- 168:	66 65 72 72          	data16 gs jb 1de <PR_BOOTABLE+0x15e>
- 16c:	65 64 2d 73 74 61 63 	gs fs sub $0x63617473,%eax
- 173:	6b 2d 62 6f 75 6e 64 	imul   $0x64,0x6e756f62,%ebp
- 17a:	61                   	popa
- 17b:	72 79                	jb     1f6 <PR_BOOTABLE+0x176>
- 17d:	3d 32 20 2d 6d       	cmp    $0x6d2d2032,%eax
- 182:	6e                   	outsb  %ds:(%esi),(%dx)
- 183:	6f                   	outsl  %ds:(%esi),(%dx)
- 184:	2d 73 73 65 20       	sub    $0x20657373,%eax
- 189:	2d 6d 6e 6f 2d       	sub    $0x2d6f6e6d,%eax
- 18e:	73 73                	jae    203 <PR_BOOTABLE+0x183>
- 190:	65 32 20             	xor    %gs:(%eax),%ah
- 193:	2d 6d 6e 6f 2d       	sub    $0x2d6f6e6d,%eax
- 198:	6d                   	insl   (%dx),%es:(%edi)
- 199:	6d                   	insl   (%dx),%es:(%edi)
- 19a:	78 20                	js     1bc <PR_BOOTABLE+0x13c>
- 19c:	2d 6d 33 32 20       	sub    $0x2032336d,%eax
- 1a1:	2d 67 20 2d 4f       	sub    $0x4f2d2067,%eax
- 1a6:	73 20                	jae    1c8 <PR_BOOTABLE+0x148>
- 1a8:	2d 4f 73 20 2d       	sub    $0x2d20734f,%eax
- 1ad:	73 74                	jae    223 <PR_BOOTABLE+0x1a3>
- 1af:	64 3d 67 6e 75 31    	fs cmp $0x31756e67,%eax
- 1b5:	31 20                	xor    %esp,(%eax)
- 1b7:	2d 66 6e 6f 2d       	sub    $0x2d6f6e66,%eax
- 1bc:	62 75 69             	bound  %esi,0x69(%ebp)
- 1bf:	6c                   	insb   (%dx),%es:(%edi)
- 1c0:	74 69                	je     22b <PR_BOOTABLE+0x1ab>
- 1c2:	6e                   	outsb  %ds:(%esi),(%dx)
- 1c3:	20 2d 66 6e 6f 2d    	and    %ch,0x2d6f6e66
- 1c9:	73 74                	jae    23f <PR_BOOTABLE+0x1bf>
- 1cb:	61                   	popa
- 1cc:	63 6b 2d             	arpl   %ebp,0x2d(%ebx)
- 1cf:	70 72                	jo     243 <PR_BOOTABLE+0x1c3>
- 1d1:	6f                   	outsl  %ds:(%esi),(%dx)
- 1d2:	74 65                	je     239 <PR_BOOTABLE+0x1b9>
- 1d4:	63 74 6f 72          	arpl   %esi,0x72(%edi,%ebp,2)
- 1d8:	20 2d 66 6e 6f 2d    	and    %ch,0x2d6f6e66
- 1de:	70 69                	jo     249 <PR_BOOTABLE+0x1c9>
- 1e0:	63 20                	arpl   %esp,(%eax)
- 1e2:	2d 66 63 66 2d       	sub    $0x2d666366,%eax
- 1e7:	70 72                	jo     25b <PR_BOOTABLE+0x1db>
- 1e9:	6f                   	outsl  %ds:(%esi),(%dx)
- 1ea:	74 65                	je     251 <PR_BOOTABLE+0x1d1>
- 1ec:	63 74 69 6f          	arpl   %esi,0x6f(%ecx,%ebp,2)
- 1f0:	6e                   	outsb  %ds:(%esi),(%dx)
- 1f1:	3d 6e 6f 6e 65       	cmp    $0x656e6f6e,%eax
- 1f6:	20 2d 2d 70 61 72    	and    %ch,0x7261702d
- 1fc:	61                   	popa
- 1fd:	6d                   	insl   (%dx),%es:(%edi)
- 1fe:	3d 6d 69 6e 2d       	cmp    $0x2d6e696d,%eax
- 203:	70 61                	jo     266 <PR_BOOTABLE+0x1e6>
- 205:	67 65 73 69          	addr16 gs jae 272 <PR_BOOTABLE+0x1f2>
- 209:	7a 65                	jp     270 <PR_BOOTABLE+0x1f0>
- 20b:	3d 30 00 64 61       	cmp    $0x61640030,%eax
- 210:	74 61                	je     273 <PR_BOOTABLE+0x1f3>
- 212:	00 70 6f             	add    %dh,0x6f(%eax)
- 215:	72 74                	jb     28b <PR_BOOTABLE+0x20b>
- 217:	00 73 69             	add    %dh,0x69(%ebx)
- 21a:	67 6e                	outsb  %ds:(%si),(%dx)
- 21c:	00 72 65             	add    %dh,0x65(%edx)
- 21f:	76 65                	jbe    286 <PR_BOOTABLE+0x206>
- 221:	72 73                	jb     296 <PR_BOOTABLE+0x216>
- 223:	65 00 70 75          	add    %dh,%gs:0x75(%eax)
- 227:	74 69                	je     292 <PR_BOOTABLE+0x212>
- 229:	5f                   	pop    %edi
- 22a:	73 74                	jae    2a0 <PR_BOOTABLE+0x220>
- 22c:	72 00                	jb     22e <PR_BOOTABLE+0x1ae>
- 22e:	62 6c 61 6e          	bound  %ebp,0x6e(%ecx,%eiz,2)
- 232:	6b 00 72             	imul   $0x72,(%eax),%eax
- 235:	6f                   	outsl  %ds:(%esi),(%dx)
- 236:	6f                   	outsl  %ds:(%esi),(%dx)
- 237:	74 00                	je     239 <PR_BOOTABLE+0x1b9>
- 239:	76 69                	jbe    2a4 <PR_BOOTABLE+0x224>
- 23b:	64 65 6f             	fs outsl %gs:(%esi),(%dx)
- 23e:	00 64 69 73          	add    %ah,0x73(%ecx,%ebp,2)
- 242:	6b 5f 73 69          	imul   $0x69,0x73(%edi),%ebx
- 246:	67 00 65 6c          	add    %ah,0x6c(%di)
- 24a:	66 68 64 66          	pushw  $0x6664
- 24e:	00 65 5f             	add    %ah,0x5f(%ebp)
- 251:	73 68                	jae    2bb <PR_BOOTABLE+0x23b>
- 253:	73 74                	jae    2c9 <PR_BOOTABLE+0x249>
- 255:	72 6e                	jb     2c5 <PR_BOOTABLE+0x245>
- 257:	64 78 00             	fs js  25a <PR_BOOTABLE+0x1da>
- 25a:	6d                   	insl   (%dx),%es:(%edi)
- 25b:	6d                   	insl   (%dx),%es:(%edi)
- 25c:	61                   	popa
- 25d:	70 5f                	jo     2be <PR_BOOTABLE+0x23e>
- 25f:	61                   	popa
- 260:	64 64 72 00          	fs fs jb 264 <PR_BOOTABLE+0x1e4>
- 264:	65 6c                	gs insb (%dx),%es:(%edi)
- 266:	66 68 64 72          	pushw  $0x7264
- 26a:	00 76 62             	add    %dh,0x62(%esi)
- 26d:	65 5f                	gs pop %edi
- 26f:	69 6e 74 65 72 66 61 	imul   $0x61667265,0x74(%esi),%ebp
- 276:	63 65 5f             	arpl   %esp,0x5f(%ebp)
- 279:	6f                   	outsl  %ds:(%esi),(%dx)
- 27a:	66 66 00 65 5f       	data16 data16 add %ah,0x5f(%ebp)
- 27f:	65 6e                	outsb  %gs:(%esi),(%dx)
- 281:	74 72                	je     2f5 <PR_BOOTABLE+0x275>
- 283:	79 00                	jns    285 <PR_BOOTABLE+0x205>
- 285:	75 69                	jne    2f0 <PR_BOOTABLE+0x270>
- 287:	6e                   	outsb  %ds:(%esi),(%dx)
- 288:	74 36                	je     2c0 <PR_BOOTABLE+0x240>
- 28a:	34 5f                	xor    $0x5f,%al
- 28c:	74 00                	je     28e <PR_BOOTABLE+0x20e>
- 28e:	6c                   	insb   (%dx),%es:(%edi)
- 28f:	6f                   	outsl  %ds:(%esi),(%dx)
- 290:	61                   	popa
- 291:	64 5f                	fs pop %edi
- 293:	6b 65 72 6e          	imul   $0x6e,0x72(%ebp),%esp
- 297:	65 6c                	gs insb (%dx),%es:(%edi)
- 299:	00 70 5f             	add    %dh,0x5f(%eax)
- 29c:	6d                   	insl   (%dx),%es:(%edi)
- 29d:	65 6d                	gs insl (%dx),%es:(%edi)
- 29f:	73 7a                	jae    31b <PR_BOOTABLE+0x29b>
- 2a1:	00 70 5f             	add    %dh,0x5f(%eax)
- 2a4:	6f                   	outsl  %ds:(%esi),(%dx)
- 2a5:	66 66 73 65          	data16 data16 jae 30e <PR_BOOTABLE+0x28e>
- 2a9:	74 00                	je     2ab <PR_BOOTABLE+0x22b>
- 2ab:	62 6f 6f             	bound  %ebp,0x6f(%edi)
- 2ae:	74 6c                	je     31c <PR_BOOTABLE+0x29c>
- 2b0:	6f                   	outsl  %ds:(%esi),(%dx)
- 2b1:	61                   	popa
- 2b2:	64 65 72 00          	fs gs jb 2b6 <PR_BOOTABLE+0x236>
- 2b6:	65 5f                	gs pop %edi
- 2b8:	66 6c                	data16 insb (%dx),%es:(%edi)
- 2ba:	61                   	popa
- 2bb:	67 73 00             	addr16 jae 2be <PR_BOOTABLE+0x23e>
- 2be:	63 6d 64             	arpl   %ebp,0x64(%ebp)
- 2c1:	6c                   	insb   (%dx),%es:(%edi)
- 2c2:	69 6e 65 00 65 5f 6d 	imul   $0x6d5f6500,0x65(%esi),%ebp
- 2c9:	61                   	popa
- 2ca:	63 68 69             	arpl   %ebp,0x69(%eax)
- 2cd:	6e                   	outsb  %ds:(%esi),(%dx)
- 2ce:	65 00 65 5f          	add    %ah,%gs:0x5f(%ebp)
- 2d2:	70 68                	jo     33c <PR_BOOTABLE+0x2bc>
- 2d4:	65 6e                	outsb  %gs:(%esi),(%dx)
- 2d6:	74 73                	je     34b <PR_BOOTABLE+0x2cb>
- 2d8:	69 7a 65 00 65 78 65 	imul   $0x65786500,0x65(%edx),%edi
- 2df:	63 5f 6b             	arpl   %ebx,0x6b(%edi)
- 2e2:	65 72 6e             	gs jb  353 <PR_BOOTABLE+0x2d3>
- 2e5:	65 6c                	gs insb (%dx),%es:(%edi)
- 2e7:	00 6d 6f             	add    %ch,0x6f(%ebp)
- 2ea:	64 73 5f             	fs jae 34c <PR_BOOTABLE+0x2cc>
- 2ed:	61                   	popa
- 2ee:	64 64 72 00          	fs fs jb 2f2 <PR_BOOTABLE+0x272>
- 2f2:	61                   	popa
- 2f3:	6f                   	outsl  %ds:(%esi),(%dx)
- 2f4:	75 74                	jne    36a <PR_BOOTABLE+0x2ea>
- 2f6:	00 73 74             	add    %dh,0x74(%ebx)
- 2f9:	72 73                	jb     36e <PR_BOOTABLE+0x2ee>
- 2fb:	69 7a 65 00 70 61 72 	imul   $0x72617000,0x65(%edx),%edi
- 302:	74 33                	je     337 <PR_BOOTABLE+0x2b7>
- 304:	00 70 5f             	add    %dh,0x5f(%eax)
- 307:	74 79                	je     382 <PR_BOOTABLE+0x302>
- 309:	70 65                	jo     370 <PR_BOOTABLE+0x2f0>
- 30b:	00 70 72             	add    %dh,0x72(%eax)
- 30e:	6f                   	outsl  %ds:(%esi),(%dx)
- 30f:	67 68 64 72 00 65    	addr16 push $0x65007264
- 315:	5f                   	pop    %edi
- 316:	73 68                	jae    380 <PR_BOOTABLE+0x300>
- 318:	65 6e                	outsb  %gs:(%esi),(%dx)
- 31a:	74 73                	je     38f <PR_BOOTABLE+0x30f>
- 31c:	69 7a 65 00 73 68 6e 	imul   $0x6e687300,0x65(%edx),%edi
- 323:	64 78 00             	fs js  326 <PR_BOOTABLE+0x2a6>
- 326:	6d                   	insl   (%dx),%es:(%edi)
- 327:	62 72 5f             	bound  %esi,0x5f(%edx)
- 32a:	74 00                	je     32c <PR_BOOTABLE+0x2ac>
- 32c:	65 5f                	gs pop %edi
- 32e:	74 79                	je     3a9 <PR_BOOTABLE+0x329>
- 330:	70 65                	jo     397 <PR_BOOTABLE+0x317>
- 332:	00 64 72 69          	add    %ah,0x69(%edx,%esi,2)
- 336:	76 65                	jbe    39d <PR_BOOTABLE+0x31d>
- 338:	73 5f                	jae    399 <PR_BOOTABLE+0x319>
- 33a:	61                   	popa
- 33b:	64 64 72 00          	fs fs jb 33f <PR_BOOTABLE+0x2bf>
- 33f:	65 5f                	gs pop %edi
- 341:	65 68 73 69 7a 65    	gs push $0x657a6973
- 347:	00 70 61             	add    %dh,0x61(%eax)
- 34a:	72 74                	jb     3c0 <PR_BOOTABLE+0x340>
- 34c:	69 74 69 6f 6e 00 62 	imul   $0x6962006e,0x6f(%ecx,%ebp,2),%esi
- 353:	69 
- 354:	6f                   	outsl  %ds:(%esi),(%dx)
- 355:	73 5f                	jae    3b6 <PR_BOOTABLE+0x336>
- 357:	73 6d                	jae    3c6 <PR_BOOTABLE+0x346>
- 359:	61                   	popa
- 35a:	70 5f                	jo     3bb <PR_BOOTABLE+0x33b>
- 35c:	74 00                	je     35e <PR_BOOTABLE+0x2de>
- 35e:	6d                   	insl   (%dx),%es:(%edi)
- 35f:	62 6f 6f             	bound  %ebp,0x6f(%edi)
- 362:	74 5f                	je     3c3 <PR_BOOTABLE+0x343>
- 364:	69 6e 66 6f 5f 74 00 	imul   $0x745f6f,0x66(%esi),%ebp
- 36b:	62 6f 6f             	bound  %ebp,0x6f(%edi)
- 36e:	74 61                	je     3d1 <PR_BOOTABLE+0x351>
- 370:	62 6c 65 5f          	bound  %ebp,0x5f(%ebp,%eiz,2)
- 374:	6c                   	insb   (%dx),%es:(%edi)
- 375:	62 61 00             	bound  %esp,0x0(%ecx)
- 378:	62 6f 6f             	bound  %ebp,0x6f(%edi)
- 37b:	74 31                	je     3ae <PR_BOOTABLE+0x32e>
- 37d:	6d                   	insl   (%dx),%es:(%edi)
- 37e:	61                   	popa
- 37f:	69 6e 00 65 5f 76 65 	imul   $0x65765f65,0x0(%esi),%ebp
- 386:	72 73                	jb     3fb <PR_BOOTABLE+0x37b>
- 388:	69 6f 6e 00 70 61 72 	imul   $0x72617000,0x6e(%edi),%ebp
- 38f:	74 31                	je     3c2 <PR_BOOTABLE+0x342>
- 391:	00 70 61             	add    %dh,0x61(%eax)
- 394:	72 74                	jb     40a <PR_BOOTABLE+0x38a>
- 396:	32 00                	xor    (%eax),%al
- 398:	64 72 69             	fs jb  404 <PR_BOOTABLE+0x384>
- 39b:	76 65                	jbe    402 <PR_BOOTABLE+0x382>
- 39d:	72 00                	jb     39f <PR_BOOTABLE+0x31f>
- 39f:	66 69 72 73 74 5f    	imul   $0x5f74,0x73(%edx),%si
- 3a5:	63 68 73             	arpl   %ebp,0x73(%eax)
- 3a8:	00 62 69             	add    %ah,0x69(%edx)
- 3ab:	6f                   	outsl  %ds:(%esi),(%dx)
- 3ac:	73 5f                	jae    40d <PR_BOOTABLE+0x38d>
- 3ae:	73 6d                	jae    41d <PR_BOOTABLE+0x39d>
- 3b0:	61                   	popa
- 3b1:	70 00                	jo     3b3 <PR_BOOTABLE+0x333>
+  e9:	65 64 20 69 6e       	gs and %ch,%fs:0x6e(%ecx)
+  ee:	74 00                	je     f0 <PR_BOOTABLE+0x70>
+  f0:	75 69                	jne    15b <PR_BOOTABLE+0xdb>
+  f2:	6e                   	outsb  %ds:(%esi),(%dx)
+  f3:	74 33                	je     128 <PR_BOOTABLE+0xa8>
+  f5:	32 5f 74             	xor    0x74(%edi),%bl
+  f8:	00 69 74             	add    %ch,0x74(%ecx)
+  fb:	6f                   	outsl  %ds:(%esi),(%dx)
+  fc:	78 00                	js     fe <PR_BOOTABLE+0x7e>
+  fe:	70 75                	jo     175 <PR_BOOTABLE+0xf5>
+ 100:	74 73                	je     175 <PR_BOOTABLE+0xf5>
+ 102:	00 73 68             	add    %dh,0x68(%ebx)
+ 105:	6f                   	outsl  %ds:(%esi),(%dx)
+ 106:	72 74                	jb     17c <PR_BOOTABLE+0xfc>
+ 108:	20 75 6e             	and    %dh,0x6e(%ebp)
+ 10b:	73 69                	jae    176 <PR_BOOTABLE+0xf6>
+ 10d:	67 6e                	outsb  %ds:(%si),(%dx)
+ 10f:	65 64 20 69 6e       	gs and %ch,%fs:0x6e(%ecx)
+ 114:	74 00                	je     116 <PR_BOOTABLE+0x96>
+ 116:	73 74                	jae    18c <PR_BOOTABLE+0x10c>
+ 118:	72 6c                	jb     186 <PR_BOOTABLE+0x106>
+ 11a:	65 6e                	outsb  %gs:(%esi),(%dx)
+ 11c:	00 47 4e             	add    %al,0x4e(%edi)
+ 11f:	55                   	push   %ebp
+ 120:	20 43 31             	and    %al,0x31(%ebx)
+ 123:	31 20                	xor    %esp,(%eax)
+ 125:	31 36                	xor    %esi,(%esi)
+ 127:	2e 32 2e             	xor    %cs:(%esi),%ch
+ 12a:	31 20                	xor    %esp,(%eax)
+ 12c:	32 30                	xor    (%eax),%dh
+ 12e:	32 36                	xor    (%esi),%dh
+ 130:	30 38                	xor    %bh,(%eax)
+ 132:	31 30                	xor    %esi,(%eax)
+ 134:	20 2d 6d 61 72 63    	and    %ch,0x6372616d
+ 13a:	68 3d 69 36 38       	push   $0x3836693d
+ 13f:	36 20 2d 6d 70 72 65 	and    %ch,%ss:0x6572706d
+ 146:	66 65 72 72          	data16 gs jb 1bc <PR_BOOTABLE+0x13c>
+ 14a:	65 64 2d 73 74 61 63 	gs fs sub $0x63617473,%eax
+ 151:	6b 2d 62 6f 75 6e 64 	imul   $0x64,0x6e756f62,%ebp
+ 158:	61                   	popa
+ 159:	72 79                	jb     1d4 <PR_BOOTABLE+0x154>
+ 15b:	3d 32 20 2d 6d       	cmp    $0x6d2d2032,%eax
+ 160:	6e                   	outsb  %ds:(%esi),(%dx)
+ 161:	6f                   	outsl  %ds:(%esi),(%dx)
+ 162:	2d 73 73 65 20       	sub    $0x20657373,%eax
+ 167:	2d 6d 6e 6f 2d       	sub    $0x2d6f6e6d,%eax
+ 16c:	73 73                	jae    1e1 <PR_BOOTABLE+0x161>
+ 16e:	65 32 20             	xor    %gs:(%eax),%ah
+ 171:	2d 6d 6e 6f 2d       	sub    $0x2d6f6e6d,%eax
+ 176:	6d                   	insl   (%dx),%es:(%edi)
+ 177:	6d                   	insl   (%dx),%es:(%edi)
+ 178:	78 20                	js     19a <PR_BOOTABLE+0x11a>
+ 17a:	2d 6d 33 32 20       	sub    $0x2032336d,%eax
+ 17f:	2d 67 20 2d 4f       	sub    $0x4f2d2067,%eax
+ 184:	73 20                	jae    1a6 <PR_BOOTABLE+0x126>
+ 186:	2d 4f 73 20 2d       	sub    $0x2d20734f,%eax
+ 18b:	73 74                	jae    201 <PR_BOOTABLE+0x181>
+ 18d:	64 3d 67 6e 75 31    	fs cmp $0x31756e67,%eax
+ 193:	31 20                	xor    %esp,(%eax)
+ 195:	2d 66 6e 6f 2d       	sub    $0x2d6f6e66,%eax
+ 19a:	62 75 69             	bound  %esi,0x69(%ebp)
+ 19d:	6c                   	insb   (%dx),%es:(%edi)
+ 19e:	74 69                	je     209 <PR_BOOTABLE+0x189>
+ 1a0:	6e                   	outsb  %ds:(%esi),(%dx)
+ 1a1:	20 2d 66 6e 6f 2d    	and    %ch,0x2d6f6e66
+ 1a7:	73 74                	jae    21d <PR_BOOTABLE+0x19d>
+ 1a9:	61                   	popa
+ 1aa:	63 6b 2d             	arpl   %ebp,0x2d(%ebx)
+ 1ad:	70 72                	jo     221 <PR_BOOTABLE+0x1a1>
+ 1af:	6f                   	outsl  %ds:(%esi),(%dx)
+ 1b0:	74 65                	je     217 <PR_BOOTABLE+0x197>
+ 1b2:	63 74 6f 72          	arpl   %esi,0x72(%edi,%ebp,2)
+ 1b6:	20 2d 66 6e 6f 2d    	and    %ch,0x2d6f6e66
+ 1bc:	70 69                	jo     227 <PR_BOOTABLE+0x1a7>
+ 1be:	63 20                	arpl   %esp,(%eax)
+ 1c0:	2d 66 63 66 2d       	sub    $0x2d666366,%eax
+ 1c5:	70 72                	jo     239 <PR_BOOTABLE+0x1b9>
+ 1c7:	6f                   	outsl  %ds:(%esi),(%dx)
+ 1c8:	74 65                	je     22f <PR_BOOTABLE+0x1af>
+ 1ca:	63 74 69 6f          	arpl   %esi,0x6f(%ecx,%ebp,2)
+ 1ce:	6e                   	outsb  %ds:(%esi),(%dx)
+ 1cf:	3d 6e 6f 6e 65       	cmp    $0x656e6f6e,%eax
+ 1d4:	20 2d 2d 70 61 72    	and    %ch,0x7261702d
+ 1da:	61                   	popa
+ 1db:	6d                   	insl   (%dx),%es:(%edi)
+ 1dc:	3d 6d 69 6e 2d       	cmp    $0x2d6e696d,%eax
+ 1e1:	70 61                	jo     244 <PR_BOOTABLE+0x1c4>
+ 1e3:	67 65 73 69          	addr16 gs jae 250 <PR_BOOTABLE+0x1d0>
+ 1e7:	7a 65                	jp     24e <PR_BOOTABLE+0x1ce>
+ 1e9:	3d 30 00 64 61       	cmp    $0x61640030,%eax
+ 1ee:	74 61                	je     251 <PR_BOOTABLE+0x1d1>
+ 1f0:	00 70 6f             	add    %dh,0x6f(%eax)
+ 1f3:	72 74                	jb     269 <PR_BOOTABLE+0x1e9>
+ 1f5:	00 73 69             	add    %dh,0x69(%ebx)
+ 1f8:	67 6e                	outsb  %ds:(%si),(%dx)
+ 1fa:	00 72 65             	add    %dh,0x65(%edx)
+ 1fd:	76 65                	jbe    264 <PR_BOOTABLE+0x1e4>
+ 1ff:	72 73                	jb     274 <PR_BOOTABLE+0x1f4>
+ 201:	65 00 70 75          	add    %dh,%gs:0x75(%eax)
+ 205:	74 69                	je     270 <PR_BOOTABLE+0x1f0>
+ 207:	5f                   	pop    %edi
+ 208:	73 74                	jae    27e <PR_BOOTABLE+0x1fe>
+ 20a:	72 00                	jb     20c <PR_BOOTABLE+0x18c>
+ 20c:	62 6c 61 6e          	bound  %ebp,0x6e(%ecx,%eiz,2)
+ 210:	6b 00 72             	imul   $0x72,(%eax),%eax
+ 213:	6f                   	outsl  %ds:(%esi),(%dx)
+ 214:	6f                   	outsl  %ds:(%esi),(%dx)
+ 215:	74 00                	je     217 <PR_BOOTABLE+0x197>
+ 217:	76 69                	jbe    282 <PR_BOOTABLE+0x202>
+ 219:	64 65 6f             	fs outsl %gs:(%esi),(%dx)
+ 21c:	00 64 69 73          	add    %ah,0x73(%ecx,%ebp,2)
+ 220:	6b 5f 73 69          	imul   $0x69,0x73(%edi),%ebx
+ 224:	67 00 65 6c          	add    %ah,0x6c(%di)
+ 228:	66 68 64 66          	pushw  $0x6664
+ 22c:	00 65 5f             	add    %ah,0x5f(%ebp)
+ 22f:	73 68                	jae    299 <PR_BOOTABLE+0x219>
+ 231:	73 74                	jae    2a7 <PR_BOOTABLE+0x227>
+ 233:	72 6e                	jb     2a3 <PR_BOOTABLE+0x223>
+ 235:	64 78 00             	fs js  238 <PR_BOOTABLE+0x1b8>
+ 238:	6d                   	insl   (%dx),%es:(%edi)
+ 239:	6d                   	insl   (%dx),%es:(%edi)
+ 23a:	61                   	popa
+ 23b:	70 5f                	jo     29c <PR_BOOTABLE+0x21c>
+ 23d:	61                   	popa
+ 23e:	64 64 72 00          	fs fs jb 242 <PR_BOOTABLE+0x1c2>
+ 242:	65 6c                	gs insb (%dx),%es:(%edi)
+ 244:	66 68 64 72          	pushw  $0x7264
+ 248:	00 76 62             	add    %dh,0x62(%esi)
+ 24b:	65 5f                	gs pop %edi
+ 24d:	69 6e 74 65 72 66 61 	imul   $0x61667265,0x74(%esi),%ebp
+ 254:	63 65 5f             	arpl   %esp,0x5f(%ebp)
+ 257:	6f                   	outsl  %ds:(%esi),(%dx)
+ 258:	66 66 00 65 5f       	data16 data16 add %ah,0x5f(%ebp)
+ 25d:	65 6e                	outsb  %gs:(%esi),(%dx)
+ 25f:	74 72                	je     2d3 <PR_BOOTABLE+0x253>
+ 261:	79 00                	jns    263 <PR_BOOTABLE+0x1e3>
+ 263:	75 69                	jne    2ce <PR_BOOTABLE+0x24e>
+ 265:	6e                   	outsb  %ds:(%esi),(%dx)
+ 266:	74 36                	je     29e <PR_BOOTABLE+0x21e>
+ 268:	34 5f                	xor    $0x5f,%al
+ 26a:	74 00                	je     26c <PR_BOOTABLE+0x1ec>
+ 26c:	6c                   	insb   (%dx),%es:(%edi)
+ 26d:	6f                   	outsl  %ds:(%esi),(%dx)
+ 26e:	61                   	popa
+ 26f:	64 5f                	fs pop %edi
+ 271:	6b 65 72 6e          	imul   $0x6e,0x72(%ebp),%esp
+ 275:	65 6c                	gs insb (%dx),%es:(%edi)
+ 277:	00 70 5f             	add    %dh,0x5f(%eax)
+ 27a:	6d                   	insl   (%dx),%es:(%edi)
+ 27b:	65 6d                	gs insl (%dx),%es:(%edi)
+ 27d:	73 7a                	jae    2f9 <PR_BOOTABLE+0x279>
+ 27f:	00 70 5f             	add    %dh,0x5f(%eax)
+ 282:	6f                   	outsl  %ds:(%esi),(%dx)
+ 283:	66 66 73 65          	data16 data16 jae 2ec <PR_BOOTABLE+0x26c>
+ 287:	74 00                	je     289 <PR_BOOTABLE+0x209>
+ 289:	62 6f 6f             	bound  %ebp,0x6f(%edi)
+ 28c:	74 6c                	je     2fa <PR_BOOTABLE+0x27a>
+ 28e:	6f                   	outsl  %ds:(%esi),(%dx)
+ 28f:	61                   	popa
+ 290:	64 65 72 00          	fs gs jb 294 <PR_BOOTABLE+0x214>
+ 294:	65 5f                	gs pop %edi
+ 296:	66 6c                	data16 insb (%dx),%es:(%edi)
+ 298:	61                   	popa
+ 299:	67 73 00             	addr16 jae 29c <PR_BOOTABLE+0x21c>
+ 29c:	63 6d 64             	arpl   %ebp,0x64(%ebp)
+ 29f:	6c                   	insb   (%dx),%es:(%edi)
+ 2a0:	69 6e 65 00 65 5f 6d 	imul   $0x6d5f6500,0x65(%esi),%ebp
+ 2a7:	61                   	popa
+ 2a8:	63 68 69             	arpl   %ebp,0x69(%eax)
+ 2ab:	6e                   	outsb  %ds:(%esi),(%dx)
+ 2ac:	65 00 65 5f          	add    %ah,%gs:0x5f(%ebp)
+ 2b0:	70 68                	jo     31a <PR_BOOTABLE+0x29a>
+ 2b2:	65 6e                	outsb  %gs:(%esi),(%dx)
+ 2b4:	74 73                	je     329 <PR_BOOTABLE+0x2a9>
+ 2b6:	69 7a 65 00 65 78 65 	imul   $0x65786500,0x65(%edx),%edi
+ 2bd:	63 5f 6b             	arpl   %ebx,0x6b(%edi)
+ 2c0:	65 72 6e             	gs jb  331 <PR_BOOTABLE+0x2b1>
+ 2c3:	65 6c                	gs insb (%dx),%es:(%edi)
+ 2c5:	00 6d 6f             	add    %ch,0x6f(%ebp)
+ 2c8:	64 73 5f             	fs jae 32a <PR_BOOTABLE+0x2aa>
+ 2cb:	61                   	popa
+ 2cc:	64 64 72 00          	fs fs jb 2d0 <PR_BOOTABLE+0x250>
+ 2d0:	61                   	popa
+ 2d1:	6f                   	outsl  %ds:(%esi),(%dx)
+ 2d2:	75 74                	jne    348 <PR_BOOTABLE+0x2c8>
+ 2d4:	00 73 74             	add    %dh,0x74(%ebx)
+ 2d7:	72 73                	jb     34c <PR_BOOTABLE+0x2cc>
+ 2d9:	69 7a 65 00 70 61 72 	imul   $0x72617000,0x65(%edx),%edi
+ 2e0:	74 33                	je     315 <PR_BOOTABLE+0x295>
+ 2e2:	00 70 5f             	add    %dh,0x5f(%eax)
+ 2e5:	74 79                	je     360 <PR_BOOTABLE+0x2e0>
+ 2e7:	70 65                	jo     34e <PR_BOOTABLE+0x2ce>
+ 2e9:	00 70 72             	add    %dh,0x72(%eax)
+ 2ec:	6f                   	outsl  %ds:(%esi),(%dx)
+ 2ed:	67 68 64 72 00 65    	addr16 push $0x65007264
+ 2f3:	5f                   	pop    %edi
+ 2f4:	73 68                	jae    35e <PR_BOOTABLE+0x2de>
+ 2f6:	65 6e                	outsb  %gs:(%esi),(%dx)
+ 2f8:	74 73                	je     36d <PR_BOOTABLE+0x2ed>
+ 2fa:	69 7a 65 00 73 68 6e 	imul   $0x6e687300,0x65(%edx),%edi
+ 301:	64 78 00             	fs js  304 <PR_BOOTABLE+0x284>
+ 304:	6d                   	insl   (%dx),%es:(%edi)
+ 305:	62 72 5f             	bound  %esi,0x5f(%edx)
+ 308:	74 00                	je     30a <PR_BOOTABLE+0x28a>
+ 30a:	65 5f                	gs pop %edi
+ 30c:	74 79                	je     387 <PR_BOOTABLE+0x307>
+ 30e:	70 65                	jo     375 <PR_BOOTABLE+0x2f5>
+ 310:	00 64 72 69          	add    %ah,0x69(%edx,%esi,2)
+ 314:	76 65                	jbe    37b <PR_BOOTABLE+0x2fb>
+ 316:	73 5f                	jae    377 <PR_BOOTABLE+0x2f7>
+ 318:	61                   	popa
+ 319:	64 64 72 00          	fs fs jb 31d <PR_BOOTABLE+0x29d>
+ 31d:	65 5f                	gs pop %edi
+ 31f:	65 68 73 69 7a 65    	gs push $0x657a6973
+ 325:	00 70 61             	add    %dh,0x61(%eax)
+ 328:	72 74                	jb     39e <PR_BOOTABLE+0x31e>
+ 32a:	69 74 69 6f 6e 00 62 	imul   $0x6962006e,0x6f(%ecx,%ebp,2),%esi
+ 331:	69 
+ 332:	6f                   	outsl  %ds:(%esi),(%dx)
+ 333:	73 5f                	jae    394 <PR_BOOTABLE+0x314>
+ 335:	73 6d                	jae    3a4 <PR_BOOTABLE+0x324>
+ 337:	61                   	popa
+ 338:	70 5f                	jo     399 <PR_BOOTABLE+0x319>
+ 33a:	74 00                	je     33c <PR_BOOTABLE+0x2bc>
+ 33c:	6d                   	insl   (%dx),%es:(%edi)
+ 33d:	62 6f 6f             	bound  %ebp,0x6f(%edi)
+ 340:	74 5f                	je     3a1 <PR_BOOTABLE+0x321>
+ 342:	69 6e 66 6f 5f 74 00 	imul   $0x745f6f,0x66(%esi),%ebp
+ 349:	62 6f 6f             	bound  %ebp,0x6f(%edi)
+ 34c:	74 61                	je     3af <PR_BOOTABLE+0x32f>
+ 34e:	62 6c 65 5f          	bound  %ebp,0x5f(%ebp,%eiz,2)
+ 352:	6c                   	insb   (%dx),%es:(%edi)
+ 353:	62 61 00             	bound  %esp,0x0(%ecx)
+ 356:	62 6f 6f             	bound  %ebp,0x6f(%edi)
+ 359:	74 31                	je     38c <PR_BOOTABLE+0x30c>
+ 35b:	6d                   	insl   (%dx),%es:(%edi)
+ 35c:	61                   	popa
+ 35d:	69 6e 00 65 5f 76 65 	imul   $0x65765f65,0x0(%esi),%ebp
+ 364:	72 73                	jb     3d9 <PR_BOOTABLE+0x359>
+ 366:	69 6f 6e 00 70 61 72 	imul   $0x72617000,0x6e(%edi),%ebp
+ 36d:	74 31                	je     3a0 <PR_BOOTABLE+0x320>
+ 36f:	00 70 61             	add    %dh,0x61(%eax)
+ 372:	72 74                	jb     3e8 <PR_BOOTABLE+0x368>
+ 374:	32 00                	xor    (%eax),%al
+ 376:	64 72 69             	fs jb  3e2 <PR_BOOTABLE+0x362>
+ 379:	76 65                	jbe    3e0 <PR_BOOTABLE+0x360>
+ 37b:	72 00                	jb     37d <PR_BOOTABLE+0x2fd>
+ 37d:	66 69 72 73 74 5f    	imul   $0x5f74,0x73(%edx),%si
+ 383:	63 68 73             	arpl   %ebp,0x73(%eax)
+ 386:	00 62 69             	add    %ah,0x69(%edx)
+ 389:	6f                   	outsl  %ds:(%esi),(%dx)
+ 38a:	73 5f                	jae    3eb <PR_BOOTABLE+0x36b>
+ 38c:	73 6d                	jae    3fb <PR_BOOTABLE+0x37b>
+ 38e:	61                   	popa
+ 38f:	70 00                	jo     391 <PR_BOOTABLE+0x311>
+ 391:	6d                   	insl   (%dx),%es:(%edi)
+ 392:	65 6d                	gs insl (%dx),%es:(%edi)
+ 394:	5f                   	pop    %edi
+ 395:	6c                   	insb   (%dx),%es:(%edi)
+ 396:	6f                   	outsl  %ds:(%esi),(%dx)
+ 397:	77 65                	ja     3fe <PR_BOOTABLE+0x37e>
+ 399:	72 00                	jb     39b <PR_BOOTABLE+0x31b>
+ 39b:	62 6f 6f             	bound  %ebp,0x6f(%edi)
+ 39e:	74 61                	je     401 <PR_BOOTABLE+0x381>
+ 3a0:	62 6c 65 00          	bound  %ebp,0x0(%ebp,%eiz,2)
+ 3a4:	73 79                	jae    41f <PR_BOOTABLE+0x39f>
+ 3a6:	6d                   	insl   (%dx),%es:(%edi)
+ 3a7:	73 00                	jae    3a9 <PR_BOOTABLE+0x329>
+ 3a9:	75 69                	jne    414 <PR_BOOTABLE+0x394>
+ 3ab:	6e                   	outsb  %ds:(%esi),(%dx)
+ 3ac:	74 31                	je     3df <PR_BOOTABLE+0x35f>
+ 3ae:	36 5f                	ss pop %edi
+ 3b0:	74 00                	je     3b2 <PR_BOOTABLE+0x332>
+ 3b2:	6d                   	insl   (%dx),%es:(%edi)
  3b3:	6d                   	insl   (%dx),%es:(%edi)
- 3b4:	65 6d                	gs insl (%dx),%es:(%edi)
- 3b6:	5f                   	pop    %edi
+ 3b4:	61                   	popa
+ 3b5:	70 5f                	jo     416 <PR_BOOTABLE+0x396>
  3b7:	6c                   	insb   (%dx),%es:(%edi)
- 3b8:	6f                   	outsl  %ds:(%esi),(%dx)
- 3b9:	77 65                	ja     420 <PR_BOOTABLE+0x3a0>
- 3bb:	72 00                	jb     3bd <PR_BOOTABLE+0x33d>
- 3bd:	62 6f 6f             	bound  %ebp,0x6f(%edi)
- 3c0:	74 61                	je     423 <PR_BOOTABLE+0x3a3>
- 3c2:	62 6c 65 00          	bound  %ebp,0x0(%ebp,%eiz,2)
- 3c6:	73 79                	jae    441 <PR_BOOTABLE+0x3c1>
- 3c8:	6d                   	insl   (%dx),%es:(%edi)
- 3c9:	73 00                	jae    3cb <PR_BOOTABLE+0x34b>
- 3cb:	75 69                	jne    436 <PR_BOOTABLE+0x3b6>
- 3cd:	6e                   	outsb  %ds:(%esi),(%dx)
- 3ce:	74 31                	je     401 <PR_BOOTABLE+0x381>
- 3d0:	36 5f                	ss pop %edi
- 3d2:	74 00                	je     3d4 <PR_BOOTABLE+0x354>
- 3d4:	6d                   	insl   (%dx),%es:(%edi)
- 3d5:	6d                   	insl   (%dx),%es:(%edi)
- 3d6:	61                   	popa
- 3d7:	70 5f                	jo     438 <PR_BOOTABLE+0x3b8>
- 3d9:	6c                   	insb   (%dx),%es:(%edi)
- 3da:	65 6e                	outsb  %gs:(%esi),(%dx)
- 3dc:	67 74 68             	addr16 je 447 <PR_BOOTABLE+0x3c7>
- 3df:	00 6d 62             	add    %ch,0x62(%ebp)
- 3e2:	6f                   	outsl  %ds:(%esi),(%dx)
- 3e3:	6f                   	outsl  %ds:(%esi),(%dx)
- 3e4:	74 5f                	je     445 <PR_BOOTABLE+0x3c5>
- 3e6:	69 6e 66 6f 00 70 5f 	imul   $0x5f70006f,0x66(%esi),%ebp
- 3ed:	76 61                	jbe    450 <PR_BOOTABLE+0x3d0>
- 3ef:	00 76 62             	add    %dh,0x62(%esi)
+ 3b8:	65 6e                	outsb  %gs:(%esi),(%dx)
+ 3ba:	67 74 68             	addr16 je 425 <PR_BOOTABLE+0x3a5>
+ 3bd:	00 6d 62             	add    %ch,0x62(%ebp)
+ 3c0:	6f                   	outsl  %ds:(%esi),(%dx)
+ 3c1:	6f                   	outsl  %ds:(%esi),(%dx)
+ 3c2:	74 5f                	je     423 <PR_BOOTABLE+0x3a3>
+ 3c4:	69 6e 66 6f 00 70 5f 	imul   $0x5f70006f,0x66(%esi),%ebp
+ 3cb:	76 61                	jbe    42e <PR_BOOTABLE+0x3ae>
+ 3cd:	00 76 62             	add    %dh,0x62(%esi)
+ 3d0:	65 5f                	gs pop %edi
+ 3d2:	63 6f 6e             	arpl   %ebp,0x6e(%edi)
+ 3d5:	74 72                	je     449 <PR_BOOTABLE+0x3c9>
+ 3d7:	6f                   	outsl  %ds:(%esi),(%dx)
+ 3d8:	6c                   	insb   (%dx),%es:(%edi)
+ 3d9:	5f                   	pop    %edi
+ 3da:	69 6e 66 6f 00 70 5f 	imul   $0x5f70006f,0x66(%esi),%ebp
+ 3e1:	66 6c                	data16 insb (%dx),%es:(%edi)
+ 3e3:	61                   	popa
+ 3e4:	67 73 00             	addr16 jae 3e7 <PR_BOOTABLE+0x367>
+ 3e7:	70 61                	jo     44a <PR_BOOTABLE+0x3ca>
+ 3e9:	72 73                	jb     45e <PR_BOOTABLE+0x3de>
+ 3eb:	65 5f                	gs pop %edi
+ 3ed:	65 38 32             	cmp    %dh,%gs:(%edx)
+ 3f0:	30 00                	xor    %al,(%eax)
  3f2:	65 5f                	gs pop %edi
- 3f4:	63 6f 6e             	arpl   %ebp,0x6e(%edi)
- 3f7:	74 72                	je     46b <PR_BOOTABLE+0x3eb>
- 3f9:	6f                   	outsl  %ds:(%esi),(%dx)
- 3fa:	6c                   	insb   (%dx),%es:(%edi)
- 3fb:	5f                   	pop    %edi
- 3fc:	69 6e 66 6f 00 70 5f 	imul   $0x5f70006f,0x66(%esi),%ebp
- 403:	66 6c                	data16 insb (%dx),%es:(%edi)
- 405:	61                   	popa
- 406:	67 73 00             	addr16 jae 409 <PR_BOOTABLE+0x389>
- 409:	70 61                	jo     46c <PR_BOOTABLE+0x3ec>
- 40b:	72 73                	jb     480 <PR_BOOTABLE+0x400>
- 40d:	65 5f                	gs pop %edi
- 40f:	65 38 32             	cmp    %dh,%gs:(%edx)
- 412:	30 00                	xor    %al,(%eax)
- 414:	65 5f                	gs pop %edi
- 416:	65 6c                	gs insb (%dx),%es:(%edi)
- 418:	66 00 62 6f          	data16 add %ah,0x6f(%edx)
- 41c:	6f                   	outsl  %ds:(%esi),(%dx)
- 41d:	74 5f                	je     47e <PR_BOOTABLE+0x3fe>
- 41f:	64 65 76 69          	fs gs jbe 48c <PR_BOOTABLE+0x40c>
- 423:	63 65 00             	arpl   %esp,0x0(%ebp)
- 426:	64 6b 65 72 6e       	imul   $0x6e,%fs:0x72(%ebp),%esp
- 42b:	65 6c                	gs insb (%dx),%es:(%edi)
- 42d:	00 65 5f             	add    %ah,0x5f(%ebp)
- 430:	70 68                	jo     49a <PR_BOOTABLE+0x41a>
- 432:	6f                   	outsl  %ds:(%esi),(%dx)
- 433:	66 66 00 63 6f       	data16 data16 add %ah,0x6f(%ebx)
- 438:	6e                   	outsb  %ds:(%esi),(%dx)
- 439:	66 69 67 5f 74 61    	imul   $0x6174,0x5f(%edi),%sp
- 43f:	62 6c 65 00          	bound  %ebp,0x0(%ebp,%eiz,2)
- 443:	65 5f                	gs pop %edi
- 445:	6d                   	insl   (%dx),%es:(%edi)
- 446:	61                   	popa
- 447:	67 69 63 00 6c 61 73 	imul   $0x7473616c,0x0(%bp,%di),%esp
- 44e:	74 
- 44f:	5f                   	pop    %edi
- 450:	63 68 73             	arpl   %ebp,0x73(%eax)
- 453:	00 62 61             	add    %ah,0x61(%edx)
- 456:	73 65                	jae    4bd <PR_BOOTABLE+0x43d>
- 458:	5f                   	pop    %edi
- 459:	61                   	popa
- 45a:	64 64 72 00          	fs fs jb 45e <PR_BOOTABLE+0x3de>
- 45e:	76 62                	jbe    4c2 <PR_BOOTABLE+0x442>
- 460:	65 5f                	gs pop %edi
- 462:	6d                   	insl   (%dx),%es:(%edi)
- 463:	6f                   	outsl  %ds:(%esi),(%dx)
- 464:	64 65 00 65 5f       	fs add %ah,%gs:0x5f(%ebp)
- 469:	73 68                	jae    4d3 <PR_BOOTABLE+0x453>
- 46b:	6f                   	outsl  %ds:(%esi),(%dx)
- 46c:	66 66 00 6d 65       	data16 data16 add %ch,0x65(%ebp)
- 471:	6d                   	insl   (%dx),%es:(%edi)
- 472:	5f                   	pop    %edi
- 473:	75 70                	jne    4e5 <PR_BOOTABLE+0x465>
- 475:	70 65                	jo     4dc <PR_BOOTABLE+0x45c>
- 477:	72 00                	jb     479 <PR_BOOTABLE+0x3f9>
- 479:	76 62                	jbe    4dd <PR_BOOTABLE+0x45d>
- 47b:	65 5f                	gs pop %edi
- 47d:	6d                   	insl   (%dx),%es:(%edi)
- 47e:	6f                   	outsl  %ds:(%esi),(%dx)
- 47f:	64 65 5f             	fs gs pop %edi
- 482:	69 6e 66 6f 00 74 61 	imul   $0x6174006f,0x66(%esi),%ebp
- 489:	62 73 69             	bound  %esi,0x69(%ebx)
- 48c:	7a 65                	jp     4f3 <PR_BOOTABLE+0x473>
- 48e:	00 66 69             	add    %ah,0x69(%esi)
- 491:	72 73                	jb     506 <PR_BOOTABLE+0x486>
- 493:	74 5f                	je     4f4 <PR_BOOTABLE+0x474>
- 495:	6c                   	insb   (%dx),%es:(%edi)
- 496:	62 61 00             	bound  %esp,0x0(%ecx)
- 499:	64 72 69             	fs jb  505 <PR_BOOTABLE+0x485>
- 49c:	76 65                	jbe    503 <PR_BOOTABLE+0x483>
- 49e:	73 5f                	jae    4ff <PR_BOOTABLE+0x47f>
- 4a0:	6c                   	insb   (%dx),%es:(%edi)
- 4a1:	65 6e                	outsb  %gs:(%esi),(%dx)
- 4a3:	67 74 68             	addr16 je 50e <PR_BOOTABLE+0x48e>
- 4a6:	00 70 5f             	add    %dh,0x5f(%eax)
- 4a9:	66 69 6c 65 73 7a 00 	imul   $0x7a,0x73(%ebp,%eiz,2),%bp
- 4b0:	65 5f                	gs pop %edi
- 4b2:	70 68                	jo     51c <PR_BOOTABLE+0x49c>
- 4b4:	6e                   	outsb  %ds:(%esi),(%dx)
- 4b5:	75 6d                	jne    524 <PR_BOOTABLE+0x4a4>
- 4b7:	00 73 69             	add    %dh,0x69(%ebx)
- 4ba:	67 6e                	outsb  %ds:(%si),(%dx)
- 4bc:	61                   	popa
- 4bd:	74 75                	je     534 <PR_BOOTABLE+0x4b4>
- 4bf:	72 65                	jb     526 <PR_BOOTABLE+0x4a6>
- 4c1:	00 76 62             	add    %dh,0x62(%esi)
- 4c4:	65 5f                	gs pop %edi
- 4c6:	69 6e 74 65 72 66 61 	imul   $0x61667265,0x74(%esi),%ebp
- 4cd:	63 65 5f             	arpl   %esp,0x5f(%ebp)
- 4d0:	6c                   	insb   (%dx),%es:(%edi)
- 4d1:	65 6e                	outsb  %gs:(%esi),(%dx)
- 4d3:	00 65 5f             	add    %ah,0x5f(%ebp)
- 4d6:	73 68                	jae    540 <PR_BOOTABLE+0x4c0>
- 4d8:	6e                   	outsb  %ds:(%esi),(%dx)
- 4d9:	75 6d                	jne    548 <PR_BOOTABLE+0x4c8>
- 4db:	00 6d 6f             	add    %ch,0x6f(%ebp)
- 4de:	64 73 5f             	fs jae 540 <PR_BOOTABLE+0x4c0>
- 4e1:	63 6f 75             	arpl   %ebp,0x75(%edi)
- 4e4:	6e                   	outsb  %ds:(%esi),(%dx)
- 4e5:	74 00                	je     4e7 <PR_BOOTABLE+0x467>
- 4e7:	5f                   	pop    %edi
- 4e8:	72 65                	jb     54f <PR_BOOTABLE+0x4cf>
- 4ea:	73 65                	jae    551 <PR_BOOTABLE+0x4d1>
- 4ec:	72 76                	jb     564 <PR_BOOTABLE+0x4e4>
- 4ee:	65 64 00 62 6f       	gs add %ah,%fs:0x6f(%edx)
- 4f3:	6f                   	outsl  %ds:(%esi),(%dx)
- 4f4:	74 5f                	je     555 <PR_BOOTABLE+0x4d5>
- 4f6:	6c                   	insb   (%dx),%es:(%edi)
- 4f7:	6f                   	outsl  %ds:(%esi),(%dx)
- 4f8:	61                   	popa
- 4f9:	64 65 72 5f          	fs gs jb 55c <PR_BOOTABLE+0x4dc>
- 4fd:	6e                   	outsb  %ds:(%esi),(%dx)
- 4fe:	61                   	popa
- 4ff:	6d                   	insl   (%dx),%es:(%edi)
- 500:	65 00 76 62          	add    %dh,%gs:0x62(%esi)
- 504:	65 5f                	gs pop %edi
- 506:	69 6e 74 65 72 66 61 	imul   $0x61667265,0x74(%esi),%ebp
- 50d:	63 65 5f             	arpl   %esp,0x5f(%ebp)
- 510:	73 65                	jae    577 <PR_BOOTABLE+0x4f7>
- 512:	67 00 6d 6d          	add    %ch,0x6d(%di)
- 516:	61                   	popa
- 517:	70 5f                	jo     578 <PR_BOOTABLE+0x4f8>
- 519:	6c                   	insb   (%dx),%es:(%edi)
- 51a:	65 6e                	outsb  %gs:(%esi),(%dx)
- 51c:	00 70 5f             	add    %dh,0x5f(%eax)
- 51f:	61                   	popa
- 520:	6c                   	insb   (%dx),%es:(%edi)
- 521:	69 67 6e 00 61 70 6d 	imul   $0x6d706100,0x6e(%edi),%esp
- 528:	5f                   	pop    %edi
- 529:	74 61                	je     58c <PR_BOOTABLE+0x50c>
- 52b:	62 6c 65 00          	bound  %ebp,0x0(%ebp,%eiz,2)
- 52f:	70 5f                	jo     590 <PR_BOOTABLE+0x510>
- 531:	70 61                	jo     594 <PR_BOOTABLE+0x514>
- 533:	00 73 65             	add    %dh,0x65(%ebx)
- 536:	63 74 6f 72          	arpl   %esi,0x72(%edi,%ebp,2)
- 53a:	73 5f                	jae    59b <PR_BOOTABLE+0x51b>
- 53c:	63 6f 75             	arpl   %ebp,0x75(%edi)
- 53f:	6e                   	outsb  %ds:(%esi),(%dx)
- 540:	74 00                	je     542 <PR_BOOTABLE+0x4c2>
- 542:	62 6f 6f             	bound  %ebp,0x6f(%edi)
- 545:	74 2f                	je     576 <PR_BOOTABLE+0x4f6>
- 547:	62 6f 6f             	bound  %ebp,0x6f(%edi)
- 54a:	74 31                	je     57d <PR_BOOTABLE+0x4fd>
- 54c:	2f                   	das
- 54d:	65 78 65             	gs js  5b5 <PR_BOOTABLE+0x535>
- 550:	63 5f 6b             	arpl   %ebx,0x6b(%edi)
- 553:	65 72 6e             	gs jb  5c4 <PR_BOOTABLE+0x544>
- 556:	65 6c                	gs insb (%dx),%es:(%edi)
- 558:	2e 53                	cs push %ebx
- 55a:	00                   	.byte 0
+ 3f4:	65 6c                	gs insb (%dx),%es:(%edi)
+ 3f6:	66 00 62 6f          	data16 add %ah,0x6f(%edx)
+ 3fa:	6f                   	outsl  %ds:(%esi),(%dx)
+ 3fb:	74 5f                	je     45c <PR_BOOTABLE+0x3dc>
+ 3fd:	64 65 76 69          	fs gs jbe 46a <PR_BOOTABLE+0x3ea>
+ 401:	63 65 00             	arpl   %esp,0x0(%ebp)
+ 404:	64 6b 65 72 6e       	imul   $0x6e,%fs:0x72(%ebp),%esp
+ 409:	65 6c                	gs insb (%dx),%es:(%edi)
+ 40b:	00 65 5f             	add    %ah,0x5f(%ebp)
+ 40e:	70 68                	jo     478 <PR_BOOTABLE+0x3f8>
+ 410:	6f                   	outsl  %ds:(%esi),(%dx)
+ 411:	66 66 00 63 6f       	data16 data16 add %ah,0x6f(%ebx)
+ 416:	6e                   	outsb  %ds:(%esi),(%dx)
+ 417:	66 69 67 5f 74 61    	imul   $0x6174,0x5f(%edi),%sp
+ 41d:	62 6c 65 00          	bound  %ebp,0x0(%ebp,%eiz,2)
+ 421:	65 5f                	gs pop %edi
+ 423:	6d                   	insl   (%dx),%es:(%edi)
+ 424:	61                   	popa
+ 425:	67 69 63 00 6c 61 73 	imul   $0x7473616c,0x0(%bp,%di),%esp
+ 42c:	74 
+ 42d:	5f                   	pop    %edi
+ 42e:	63 68 73             	arpl   %ebp,0x73(%eax)
+ 431:	00 62 61             	add    %ah,0x61(%edx)
+ 434:	73 65                	jae    49b <PR_BOOTABLE+0x41b>
+ 436:	5f                   	pop    %edi
+ 437:	61                   	popa
+ 438:	64 64 72 00          	fs fs jb 43c <PR_BOOTABLE+0x3bc>
+ 43c:	76 62                	jbe    4a0 <PR_BOOTABLE+0x420>
+ 43e:	65 5f                	gs pop %edi
+ 440:	6d                   	insl   (%dx),%es:(%edi)
+ 441:	6f                   	outsl  %ds:(%esi),(%dx)
+ 442:	64 65 00 65 5f       	fs add %ah,%gs:0x5f(%ebp)
+ 447:	73 68                	jae    4b1 <PR_BOOTABLE+0x431>
+ 449:	6f                   	outsl  %ds:(%esi),(%dx)
+ 44a:	66 66 00 6d 65       	data16 data16 add %ch,0x65(%ebp)
+ 44f:	6d                   	insl   (%dx),%es:(%edi)
+ 450:	5f                   	pop    %edi
+ 451:	75 70                	jne    4c3 <PR_BOOTABLE+0x443>
+ 453:	70 65                	jo     4ba <PR_BOOTABLE+0x43a>
+ 455:	72 00                	jb     457 <PR_BOOTABLE+0x3d7>
+ 457:	76 62                	jbe    4bb <PR_BOOTABLE+0x43b>
+ 459:	65 5f                	gs pop %edi
+ 45b:	6d                   	insl   (%dx),%es:(%edi)
+ 45c:	6f                   	outsl  %ds:(%esi),(%dx)
+ 45d:	64 65 5f             	fs gs pop %edi
+ 460:	69 6e 66 6f 00 74 61 	imul   $0x6174006f,0x66(%esi),%ebp
+ 467:	62 73 69             	bound  %esi,0x69(%ebx)
+ 46a:	7a 65                	jp     4d1 <PR_BOOTABLE+0x451>
+ 46c:	00 66 69             	add    %ah,0x69(%esi)
+ 46f:	72 73                	jb     4e4 <PR_BOOTABLE+0x464>
+ 471:	74 5f                	je     4d2 <PR_BOOTABLE+0x452>
+ 473:	6c                   	insb   (%dx),%es:(%edi)
+ 474:	62 61 00             	bound  %esp,0x0(%ecx)
+ 477:	64 72 69             	fs jb  4e3 <PR_BOOTABLE+0x463>
+ 47a:	76 65                	jbe    4e1 <PR_BOOTABLE+0x461>
+ 47c:	73 5f                	jae    4dd <PR_BOOTABLE+0x45d>
+ 47e:	6c                   	insb   (%dx),%es:(%edi)
+ 47f:	65 6e                	outsb  %gs:(%esi),(%dx)
+ 481:	67 74 68             	addr16 je 4ec <PR_BOOTABLE+0x46c>
+ 484:	00 70 5f             	add    %dh,0x5f(%eax)
+ 487:	66 69 6c 65 73 7a 00 	imul   $0x7a,0x73(%ebp,%eiz,2),%bp
+ 48e:	65 5f                	gs pop %edi
+ 490:	70 68                	jo     4fa <PR_BOOTABLE+0x47a>
+ 492:	6e                   	outsb  %ds:(%esi),(%dx)
+ 493:	75 6d                	jne    502 <PR_BOOTABLE+0x482>
+ 495:	00 73 69             	add    %dh,0x69(%ebx)
+ 498:	67 6e                	outsb  %ds:(%si),(%dx)
+ 49a:	61                   	popa
+ 49b:	74 75                	je     512 <PR_BOOTABLE+0x492>
+ 49d:	72 65                	jb     504 <PR_BOOTABLE+0x484>
+ 49f:	00 76 62             	add    %dh,0x62(%esi)
+ 4a2:	65 5f                	gs pop %edi
+ 4a4:	69 6e 74 65 72 66 61 	imul   $0x61667265,0x74(%esi),%ebp
+ 4ab:	63 65 5f             	arpl   %esp,0x5f(%ebp)
+ 4ae:	6c                   	insb   (%dx),%es:(%edi)
+ 4af:	65 6e                	outsb  %gs:(%esi),(%dx)
+ 4b1:	00 65 5f             	add    %ah,0x5f(%ebp)
+ 4b4:	73 68                	jae    51e <PR_BOOTABLE+0x49e>
+ 4b6:	6e                   	outsb  %ds:(%esi),(%dx)
+ 4b7:	75 6d                	jne    526 <PR_BOOTABLE+0x4a6>
+ 4b9:	00 6d 6f             	add    %ch,0x6f(%ebp)
+ 4bc:	64 73 5f             	fs jae 51e <PR_BOOTABLE+0x49e>
+ 4bf:	63 6f 75             	arpl   %ebp,0x75(%edi)
+ 4c2:	6e                   	outsb  %ds:(%esi),(%dx)
+ 4c3:	74 00                	je     4c5 <PR_BOOTABLE+0x445>
+ 4c5:	5f                   	pop    %edi
+ 4c6:	72 65                	jb     52d <PR_BOOTABLE+0x4ad>
+ 4c8:	73 65                	jae    52f <PR_BOOTABLE+0x4af>
+ 4ca:	72 76                	jb     542 <PR_BOOTABLE+0x4c2>
+ 4cc:	65 64 00 62 6f       	gs add %ah,%fs:0x6f(%edx)
+ 4d1:	6f                   	outsl  %ds:(%esi),(%dx)
+ 4d2:	74 5f                	je     533 <PR_BOOTABLE+0x4b3>
+ 4d4:	6c                   	insb   (%dx),%es:(%edi)
+ 4d5:	6f                   	outsl  %ds:(%esi),(%dx)
+ 4d6:	61                   	popa
+ 4d7:	64 65 72 5f          	fs gs jb 53a <PR_BOOTABLE+0x4ba>
+ 4db:	6e                   	outsb  %ds:(%esi),(%dx)
+ 4dc:	61                   	popa
+ 4dd:	6d                   	insl   (%dx),%es:(%edi)
+ 4de:	65 00 76 62          	add    %dh,%gs:0x62(%esi)
+ 4e2:	65 5f                	gs pop %edi
+ 4e4:	69 6e 74 65 72 66 61 	imul   $0x61667265,0x74(%esi),%ebp
+ 4eb:	63 65 5f             	arpl   %esp,0x5f(%ebp)
+ 4ee:	73 65                	jae    555 <PR_BOOTABLE+0x4d5>
+ 4f0:	67 00 6d 6d          	add    %ch,0x6d(%di)
+ 4f4:	61                   	popa
+ 4f5:	70 5f                	jo     556 <PR_BOOTABLE+0x4d6>
+ 4f7:	6c                   	insb   (%dx),%es:(%edi)
+ 4f8:	65 6e                	outsb  %gs:(%esi),(%dx)
+ 4fa:	00 70 5f             	add    %dh,0x5f(%eax)
+ 4fd:	61                   	popa
+ 4fe:	6c                   	insb   (%dx),%es:(%edi)
+ 4ff:	69 67 6e 00 61 70 6d 	imul   $0x6d706100,0x6e(%edi),%esp
+ 506:	5f                   	pop    %edi
+ 507:	74 61                	je     56a <PR_BOOTABLE+0x4ea>
+ 509:	62 6c 65 00          	bound  %ebp,0x0(%ebp,%eiz,2)
+ 50d:	70 5f                	jo     56e <PR_BOOTABLE+0x4ee>
+ 50f:	70 61                	jo     572 <PR_BOOTABLE+0x4f2>
+ 511:	00 73 65             	add    %dh,0x65(%ebx)
+ 514:	63 74 6f 72          	arpl   %esi,0x72(%edi,%ebp,2)
+ 518:	73 5f                	jae    579 <PR_BOOTABLE+0x4f9>
+ 51a:	63 6f 75             	arpl   %ebp,0x75(%edi)
+ 51d:	6e                   	outsb  %ds:(%esi),(%dx)
+ 51e:	74 00                	je     520 <PR_BOOTABLE+0x4a0>
+ 520:	62 6f 6f             	bound  %ebp,0x6f(%edi)
+ 523:	74 2f                	je     554 <PR_BOOTABLE+0x4d4>
+ 525:	62 6f 6f             	bound  %ebp,0x6f(%edi)
+ 528:	74 31                	je     55b <PR_BOOTABLE+0x4db>
+ 52a:	2f                   	das
+ 52b:	65 78 65             	gs js  593 <PR_BOOTABLE+0x513>
+ 52e:	63 5f 6b             	arpl   %ebx,0x6b(%edi)
+ 531:	65 72 6e             	gs jb  5a2 <PR_BOOTABLE+0x522>
+ 534:	65 6c                	gs insb (%dx),%es:(%edi)
+ 536:	2e 53                	cs push %ebx
+ 538:	00                   	.byte 0
 
 Disassembly of section .debug_line_str:
 
@@ -6215,68 +6211,51 @@ Disassembly of section .debug_line_str:
   11:	65 6e                	outsb  %gs:(%esi),(%dx)
   13:	74 73                	je     88 <PR_BOOTABLE+0x8>
   15:	2f                   	das
-  16:	53                   	push   %ebx
-  17:	74 75                	je     8e <PR_BOOTABLE+0xe>
-  19:	64 79 2d             	fs jns 49 <PROT_MODE_DSEG+0x39>
-  1c:	4d                   	dec    %ebp
-  1d:	61                   	popa
-  1e:	74 65                	je     85 <PR_BOOTABLE+0x5>
-  20:	72 69                	jb     8b <PR_BOOTABLE+0xb>
-  22:	61                   	popa
-  23:	6c                   	insb   (%dx),%es:(%edi)
-  24:	73 2f                	jae    55 <PROT_MODE_DSEG+0x45>
-  26:	33 2d 31 2f 4f 70    	xor    0x704f2f31,%ebp
-  2c:	65 72 61             	gs jb  90 <PR_BOOTABLE+0x10>
-  2f:	74 69                	je     9a <PR_BOOTABLE+0x1a>
-  31:	6e                   	outsb  %ds:(%esi),(%dx)
-  32:	67 20 53 79          	and    %dl,0x79(%bp,%di)
-  36:	73 74                	jae    ac <PR_BOOTABLE+0x2c>
-  38:	65 6d                	gs insl (%dx),%es:(%edi)
-  3a:	2f                   	das
-  3b:	4c                   	dec    %esp
-  3c:	61                   	popa
-  3d:	62 2f                	bound  %ebp,(%edi)
-  3f:	6d                   	insl   (%dx),%es:(%edi)
-  40:	63 65 72             	arpl   %esp,0x72(%ebp)
-  43:	74 69                	je     ae <PR_BOOTABLE+0x2e>
-  45:	6b 6f 73 00          	imul   $0x0,0x73(%edi),%ebp
-  49:	62 6f 6f             	bound  %ebp,0x6f(%edi)
-  4c:	74 2f                	je     7d <PROT_MODE_DSEG+0x6d>
-  4e:	62 6f 6f             	bound  %ebp,0x6f(%edi)
-  51:	74 31                	je     84 <PR_BOOTABLE+0x4>
-  53:	00 62 6f             	add    %ah,0x6f(%edx)
-  56:	6f                   	outsl  %ds:(%esi),(%dx)
-  57:	74 31                	je     8a <PR_BOOTABLE+0xa>
-  59:	2e 53                	cs push %ebx
-  5b:	00 62 6f             	add    %ah,0x6f(%edx)
-  5e:	6f                   	outsl  %ds:(%esi),(%dx)
-  5f:	74 2f                	je     90 <PR_BOOTABLE+0x10>
-  61:	62 6f 6f             	bound  %ebp,0x6f(%edi)
-  64:	74 31                	je     97 <PR_BOOTABLE+0x17>
-  66:	2f                   	das
-  67:	62 6f 6f             	bound  %ebp,0x6f(%edi)
-  6a:	74 31                	je     9d <PR_BOOTABLE+0x1d>
-  6c:	6c                   	insb   (%dx),%es:(%edi)
-  6d:	69 62 2e 63 00 62 6f 	imul   $0x6f620063,0x2e(%edx),%esp
-  74:	6f                   	outsl  %ds:(%esi),(%dx)
-  75:	74 31                	je     a8 <PR_BOOTABLE+0x28>
-  77:	6c                   	insb   (%dx),%es:(%edi)
-  78:	69 62 2e 68 00 62 6f 	imul   $0x6f620068,0x2e(%edx),%esp
-  7f:	6f                   	outsl  %ds:(%esi),(%dx)
-  80:	74 2f                	je     b1 <PR_BOOTABLE+0x31>
-  82:	62 6f 6f             	bound  %ebp,0x6f(%edi)
-  85:	74 31                	je     b8 <PR_BOOTABLE+0x38>
-  87:	2f                   	das
-  88:	62 6f 6f             	bound  %ebp,0x6f(%edi)
-  8b:	74 31                	je     be <PR_BOOTABLE+0x3e>
-  8d:	6d                   	insl   (%dx),%es:(%edi)
-  8e:	61                   	popa
-  8f:	69 6e 2e 63 00 65 78 	imul   $0x78650063,0x2e(%esi),%ebp
-  96:	65 63 5f 6b          	arpl   %ebx,%gs:0x6b(%edi)
-  9a:	65 72 6e             	gs jb  10b <PR_BOOTABLE+0x8b>
-  9d:	65 6c                	gs insb (%dx),%es:(%edi)
-  9f:	2e 53                	cs push %ebx
-  a1:	00                   	.byte 0
+  16:	4f                   	dec    %edi
+  17:	53                   	push   %ebx
+  18:	20 4c 61 62          	and    %cl,0x62(%ecx,%eiz,2)
+  1c:	2f                   	das
+  1d:	6d                   	insl   (%dx),%es:(%edi)
+  1e:	63 65 72             	arpl   %esp,0x72(%ebp)
+  21:	74 69                	je     8c <PR_BOOTABLE+0xc>
+  23:	6b 6f 73 00          	imul   $0x0,0x73(%edi),%ebp
+  27:	62 6f 6f             	bound  %ebp,0x6f(%edi)
+  2a:	74 2f                	je     5b <PROT_MODE_DSEG+0x4b>
+  2c:	62 6f 6f             	bound  %ebp,0x6f(%edi)
+  2f:	74 31                	je     62 <PROT_MODE_DSEG+0x52>
+  31:	00 62 6f             	add    %ah,0x6f(%edx)
+  34:	6f                   	outsl  %ds:(%esi),(%dx)
+  35:	74 31                	je     68 <PROT_MODE_DSEG+0x58>
+  37:	2e 53                	cs push %ebx
+  39:	00 62 6f             	add    %ah,0x6f(%edx)
+  3c:	6f                   	outsl  %ds:(%esi),(%dx)
+  3d:	74 2f                	je     6e <PROT_MODE_DSEG+0x5e>
+  3f:	62 6f 6f             	bound  %ebp,0x6f(%edi)
+  42:	74 31                	je     75 <PROT_MODE_DSEG+0x65>
+  44:	2f                   	das
+  45:	62 6f 6f             	bound  %ebp,0x6f(%edi)
+  48:	74 31                	je     7b <PROT_MODE_DSEG+0x6b>
+  4a:	6c                   	insb   (%dx),%es:(%edi)
+  4b:	69 62 2e 63 00 62 6f 	imul   $0x6f620063,0x2e(%edx),%esp
+  52:	6f                   	outsl  %ds:(%esi),(%dx)
+  53:	74 31                	je     86 <PR_BOOTABLE+0x6>
+  55:	6c                   	insb   (%dx),%es:(%edi)
+  56:	69 62 2e 68 00 62 6f 	imul   $0x6f620068,0x2e(%edx),%esp
+  5d:	6f                   	outsl  %ds:(%esi),(%dx)
+  5e:	74 2f                	je     8f <PR_BOOTABLE+0xf>
+  60:	62 6f 6f             	bound  %ebp,0x6f(%edi)
+  63:	74 31                	je     96 <PR_BOOTABLE+0x16>
+  65:	2f                   	das
+  66:	62 6f 6f             	bound  %ebp,0x6f(%edi)
+  69:	74 31                	je     9c <PR_BOOTABLE+0x1c>
+  6b:	6d                   	insl   (%dx),%es:(%edi)
+  6c:	61                   	popa
+  6d:	69 6e 2e 63 00 65 78 	imul   $0x78650063,0x2e(%esi),%ebp
+  74:	65 63 5f 6b          	arpl   %ebx,%gs:0x6b(%edi)
+  78:	65 72 6e             	gs jb  e9 <PR_BOOTABLE+0x69>
+  7b:	65 6c                	gs insb (%dx),%es:(%edi)
+  7d:	2e 53                	cs push %ebx
+  7f:	00                   	.byte 0
 
 Disassembly of section .debug_loclists:
 
