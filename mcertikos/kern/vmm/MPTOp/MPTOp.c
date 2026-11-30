@@ -17,26 +17,37 @@
 unsigned int get_ptbl_entry_by_va(unsigned int proc_index, unsigned int vaddr)
 {
     // TODO [Lab 3]
-    return 0;
+    unsigned int pde_index = vaddr / PDIRSIZE;
+    unsigned int pte_index = (vaddr % PDIRSIZE) / PAGESIZE;
+    if (get_pdir_entry(proc_index, pde_index) == 0)
+        return 0;
+    return get_ptbl_entry(proc_index, pde_index, pte_index);
 }
 
 // Returns the page directory entry corresponding to the given virtual address.
 unsigned int get_pdir_entry_by_va(unsigned int proc_index, unsigned int vaddr)
 {
     // TODO [Lab 3]
-    return 0;
+    unsigned int pde_index = vaddr / PDIRSIZE;
+    return get_pdir_entry(proc_index, pde_index);
 }
 
 // Removes the page table entry for the given virtual address.
 void rmv_ptbl_entry_by_va(unsigned int proc_index, unsigned int vaddr)
 {
     // TODO [Lab 3]
+    unsigned int pde_index = vaddr / PDIRSIZE;
+    unsigned int pte_index = (vaddr % PDIRSIZE) / PAGESIZE;
+    if (get_pdir_entry(proc_index, pde_index) != 0)
+        rmv_ptbl_entry(proc_index, pde_index, pte_index);
 }
 
 // Removes the page directory entry for the given virtual address.
 void rmv_pdir_entry_by_va(unsigned int proc_index, unsigned int vaddr)
 {
     // TODO [Lab 3]
+    unsigned int pde_index = vaddr / PDIRSIZE;
+    rmv_pdir_entry(proc_index, pde_index);
 }
 
 // Maps the virtual address [vaddr] to the physical page # [page_index] with permission [perm].
@@ -45,6 +56,9 @@ void set_ptbl_entry_by_va(unsigned int proc_index, unsigned int vaddr,
                           unsigned int page_index, unsigned int perm)
 {
     // TODO [Lab 3]
+    unsigned int pde_index = vaddr / PDIRSIZE;
+    unsigned int pte_index = (vaddr % PDIRSIZE) / PAGESIZE;
+    set_ptbl_entry(proc_index, pde_index, pte_index, page_index, perm);
 }
 
 // Registers the mapping from [vaddr] to physical page # [page_index] in the page directory.
@@ -52,6 +66,8 @@ void set_pdir_entry_by_va(unsigned int proc_index, unsigned int vaddr,
                           unsigned int page_index)
 {
     // TODO [Lab 3]
+    unsigned int pde_index = vaddr / PDIRSIZE;
+    set_pdir_entry(proc_index, pde_index, page_index);
 }
 
 // Initializes the identity page table.
@@ -60,8 +76,17 @@ void set_pdir_entry_by_va(unsigned int proc_index, unsigned int vaddr,
 void idptbl_init(unsigned int mbi_addr)
 {
     // TODO [Lab 3]: Define your local variables here.
+    unsigned int i, j, perm;
 
     container_init(mbi_addr);
 
     // TODO [Lab 3]
+    for (i = 0; i < 1024; i++) {
+        if (i < VM_USERLO_PDE || i >= VM_USERHI_PDE)
+            perm = PTE_P | PTE_W | PTE_G;   // kernel part
+        else
+            perm = PTE_P | PTE_W;           // user part
+        for (j = 0; j < 1024; j++)
+            set_ptbl_entry_identity(i, j, perm);
+    }
 }

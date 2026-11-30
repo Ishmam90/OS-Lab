@@ -17,10 +17,13 @@
 void pdir_init_kern(unsigned int mbi_addr)
 {
     // TODO [Lab 3]: Define your local variables here.
+    unsigned int i, j;
 
     pdir_init(mbi_addr);
 
     // TODO [Lab 3]
+    for (i = VM_USERLO_PDE; i < VM_USERHI_PDE; i++)
+        set_pdir_entry_identity(0, i);
 }
 
 /**
@@ -35,7 +38,16 @@ unsigned int map_page(unsigned int proc_index, unsigned int vaddr,
                       unsigned int page_index, unsigned int perm)
 {
     // TODO [Lab 3]
-    return 0;
+    unsigned int pdi = get_pdir_entry_by_va(proc_index, vaddr);
+    if (pdi == 0) {
+        unsigned int pt = alloc_ptbl(proc_index, vaddr);
+        if (pt == 0)
+            return MagicNumber;
+        set_ptbl_entry_by_va(proc_index, vaddr, page_index, perm);
+        return pt;
+    }
+    set_ptbl_entry_by_va(proc_index, vaddr, page_index, perm);
+    return pdi >> 12;
 }
 
 /**
@@ -49,5 +61,12 @@ unsigned int map_page(unsigned int proc_index, unsigned int vaddr,
 unsigned int unmap_page(unsigned int proc_index, unsigned int vaddr)
 {
     // TODO [Lab 3]
-    return 0;
+    unsigned int pte = get_ptbl_entry_by_va(proc_index, vaddr);
+    
+    // If the mapping exists, remove it
+    if (pte != 0) {
+        rmv_ptbl_entry_by_va(proc_index, vaddr);
+    }
+    
+    return pte;
 }
