@@ -40,6 +40,7 @@ void set_pdir_base(unsigned int index)
 {
     // TODO [Lab 2]
     set_cr3(PDirPool[index]);
+    //CR3 is a CPU register that holds the physical address of the page directory currently in use
 }
 
 // Returns the page directory entry # [pde_index] of the process # [proc_index].

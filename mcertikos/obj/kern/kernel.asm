@@ -12601,7 +12601,7 @@ void container_init(unsigned int mbi_addr)
     KERN_DEBUG("\nreal quota: %d\n\n", real_quota);
   106e5c:	57                   	push   %edi
   106e5d:	68 eb c9 10 00       	push   $0x10c9eb
-  106e62:	6a 2b                	push   $0x2b
+  106e62:	6a 2c                	push   $0x2c
   106e64:	68 2c da 10 00       	push   $0x10da2c
   106e69:	e8 72 d9 ff ff       	call   1047e0 <debug_normal>
     CONTAINER[0].quota = real_quota;
@@ -12781,9 +12781,10 @@ unsigned int container_split(unsigned int id, unsigned int quota)
   106fa3:	00 00 00 00 
     CONTAINER[child].used = 1;
 
-    CONTAINER[id].usage += quota;
+    //gives a quota to a new child
+    CONTAINER[id].usage += quota;   //parent reserves these pages
   106fa7:	01 42 04             	add    %eax,0x4(%edx)
-    CONTAINER[id].nchildren++; 
+    CONTAINER[id].nchildren++;      //next child gets the next index
   106faa:	83 42 0c 01          	addl   $0x1,0xc(%edx)
     CONTAINER[child].quota = quota;
   106fae:	89 04 bd c0 b4 99 00 	mov    %eax,0x99b4c0(,%edi,4)
@@ -12792,6 +12793,7 @@ unsigned int container_split(unsigned int id, unsigned int quota)
     CONTAINER[child].used = 1;
   106fbc:	c7 04 bd d0 b4 99 00 	movl   $0x1,0x99b4d0(,%edi,4)
   106fc3:	01 00 00 00 
+    //without this, the parent could give away a process to another child that was given to another child and it would overwrite that child process
 
     spinlock_release(&container_lks[id]);
   106fc7:	56                   	push   %esi
@@ -13239,11 +13241,11 @@ void set_pdir_base(unsigned int index)
   10731f:	00 
 
 00107320 <get_pdir_entry>:
-// Returns the page directory entry # [pde_index] of the process # [proc_index].
 // This can be used to test whether the page directory entry is mapped.
 unsigned int get_pdir_entry(unsigned int proc_index, unsigned int pde_index)
 {
     // TODO [Lab 2]
+
     return (unsigned int)PDirPool[proc_index][pde_index];
   107320:	8b 44 24 04          	mov    0x4(%esp),%eax
   107324:	c1 e0 0a             	shl    $0xa,%eax

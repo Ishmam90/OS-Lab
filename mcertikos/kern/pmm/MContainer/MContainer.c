@@ -21,6 +21,7 @@ static spinlock_t container_lks[NUM_IDS];
  */
 void container_init(unsigned int mbi_addr)
 {
+    //wihtout limits, one process could end up using all the memory, so every process gets a max quota and usage to check
     unsigned int real_quota;
     unsigned int idx;
     unsigned int nps;
@@ -120,8 +121,10 @@ unsigned int container_split(unsigned int id, unsigned int quota)
     CONTAINER[child].nchildren = 0;
     CONTAINER[child].used = 1;
 
-    CONTAINER[id].usage += quota;
-    CONTAINER[id].nchildren++; 
+    //gives a quota to a new child
+    CONTAINER[id].usage += quota;   //parent reserves these pages
+    CONTAINER[id].nchildren++;      //next child gets the next index
+    //without this, the parent could give away a process to another child that was given to another child and it would overwrite that child process
 
     spinlock_release(&container_lks[id]);
 
@@ -145,6 +148,7 @@ unsigned int container_alloc(unsigned int id)
     /*
      * TODO [Lab 2]: Implement the function here.
      */
+    //if one more page fits in the quota of the process id, then we increase its usage
     if(container_can_consume(id, 1)){
         page_index = palloc();
 
